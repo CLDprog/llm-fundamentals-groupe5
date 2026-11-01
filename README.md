@@ -17,10 +17,10 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 | Name | GitHub | Role |
 |---|---|---|
-| | | |
-| | | |
-| | | |
-| | | |
+| Caillaud Jérémy | CLDprog | X |
+| Haddadi Driss | Drisshadd | X |
+| Van Zuylen Van Nyevelt Hugo | | |
+| Bordais Jules | | |
 
 ## How this repo grows
 
