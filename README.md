@@ -2,18 +2,7 @@
 
 **Chosen component: support-ticket classifier**, to help support staff triage requests. The implementation and measured results are forthcoming; see `docs/component.md` and decision record 0001.
 
-
-This repository is your group's LLM component for **Albert's Marketplace**, the
-fictional European beauty marketplace of the LLM Fundamentals, Prompting & API
-Integration course (MSA-DATI07-08, Albert School).
-
-It starts almost empty. Every lesson adds a layer on top of the previous one. By
-the end of the course it holds the component the group defends orally. The course alternatives were:
-- a prompt-driven **classifier** (support tickets)
-- a **structured-extraction** tool (product reviews)
-- a **retrieval** layer that answers from the company's own documents
-
-The completed project will include reproducible code, a comparison of prompting strategies on 30 test cases,
+The completed project will include reproducible code, a comparison of prompting strategies on 30 test cases (25 given and 5 added by our group),
 an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 ## Team
@@ -23,8 +12,8 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 | Caillaud Jérémy | CLDprog | To be confirmed |
 | Haddadi Driss | Drisshadd | To be confirmed |
 | Van Zuylen Van Nyevelt Hugo | hugozyn | Project definition and documentation; presentation assembly later |
-| Bordais Jules | | |
-| Fifth member: to be confirmed | To be confirmed | To be confirmed |
+| Bordais Jules | Julesbordais| To be confirmed|
+| Rajhi Yanis | rajhiyanis12-beep | To be confirmed |
 
 The course instructions specify groups of three or four. Our group has five; an exception was granted because the class has an odd number of students.
 
