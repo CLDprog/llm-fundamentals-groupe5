@@ -105,3 +105,42 @@ def test_only_llm_py_calls_the_api():
 def test_no_key_in_code():
     src = (ROOT / "src" / "llm.py").read_text()
     assert not re.search(r"sk-[A-Za-z0-9-]{20,}", src) and "api_key=" not in src
+
+
+class FakeAnthropic:
+    def __init__(self, stop="end_turn", text='{"category": "order"}'):
+        self.stop, self.text, self.kw = stop, text, None
+        self.messages = NS(create=self.create)
+
+    def create(self, **kw):
+        self.kw = kw
+        return NS(content=[NS(text=self.text)], stop_reason=self.stop, usage=NS(input_tokens=50, output_tokens=7))
+
+
+def test_claude_models_use_anthropic_path_with_system_split(tmp_log):
+    fa = FakeAnthropic()
+    r = llm.ask("sys", "ticket", Out, model="claude-sonnet-4-5", client=fa, sleep=lambda s: None)
+    assert r.ok and "sys" in fa.kw["system"] and all(m["role"] != "system" for m in fa.kw["messages"])
+    assert rows(tmp_log)[0]["stop_reason"] == "end_turn"
+
+
+def test_anthropic_max_tokens_is_rejected(tmp_log):
+    fa = FakeAnthropic(stop="max_tokens")
+    r = llm.ask("sys", "ticket", Out, model="claude-sonnet-4-5", client=fa, sleep=lambda s: None)
+    assert not r.ok and "finish_reason=max_tokens" in r.errors[0]
+
+
+def test_usage_param_only_sent_to_openrouter(monkeypatch):
+    seen = {}
+
+    class C(Fake):
+        def create(self, **kw):
+            seen.update(kw)
+            return resp('{"category": "order"}')
+
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
+    llm.ask("s", "t", Out, client=C([]), sleep=lambda s: None)
+    assert "extra_body" not in seen
+    monkeypatch.setenv("OPENAI_BASE_URL", "https://openrouter.ai/api/v1")
+    llm.ask("s", "t", Out, client=C([]), sleep=lambda s: None)
+    assert "extra_body" in seen
