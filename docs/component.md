@@ -1,33 +1,34 @@
 # Our component
 
-*Filled in from L01, and kept current: it is the page you present at the defence.*
+Our chosen component is a support-ticket classifier. This page is kept current for the defence.
 
 ## The task
 
-What Albert's Marketplace needs, in one paragraph, and who uses the result.
-Say what goes wrong today without it, with a figure if you have one.
+Albert's Marketplace is a fictional European beauty marketplace. The component helps support staff triage customer requests by suggesting a category for each ticket. Without such assistance, staff must identify each request's subject themselves. The current process and baseline time or error rate have not been established.
 
 ## Which component
 
-Classifier, extraction or retrieval, and why that one fits the task.
+A prompt-driven classifier fits the bounded task of assigning a ticket to a defined category. Its predictions can be compared with checked reference labels. The categories remain to be defined.
 
 ## Inputs and outputs
 
-| | |
+| | Description |
 |---|---|
-| Input | |
-| Output | |
-| Data used | the file, its version and its checksum |
+| Input | One support ticket's text; exact fields remain to be defined. |
+| Output | A suggested category from a defined set; the final schema remains to be defined. |
+| Data used | The repository README mentions 120 labelled support tickets in the company repository. The actual file, version, checksum, labels and suitability remain to be verified before use. |
+| Scope and limits | Assist triage, not resolve tickets or make binding customer decisions. Ambiguous or multi-topic tickets can be misclassified; handling and checks remain to be defined. |
 
 ## Strategies compared
 
-Zero-shot, few-shot and chain-of-thought on the same 30 test cases (L04).
+Compare zero-shot, few-shot and chain-of-thought on the same 30 test cases. Results, model, date, parameters, test file and prompt paths remain to be produced.
 
 | Strategy | Error rate | Cost per 1,000 calls | Latency | Prompt file |
 |---|---|---|---|---|
-| | | | | |
+| Zero-shot | Pending | Pending | Pending | Pending |
+| Few-shot | Pending | Pending | Pending | Pending |
+| Chain-of-thought | Pending | Pending | Pending | Pending |
 
 ## Deployment recommendation
 
-Which variant you would deploy, what it costs, what it gets wrong, and what
-would make you change your mind.
+Pending evaluation: identify the recommended variant, measured cost and failures, and what evidence would change the recommendation.
