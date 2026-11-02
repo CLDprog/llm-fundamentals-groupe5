@@ -1,7 +1,7 @@
 """Step 2 evidence: run the first N rows of evals/test_cases.csv through src/llm.py and update
 docs/component.md ("Strategies compared": error rate + 4 facts, re-prompts, give-ups, cost).
 
-    python -m scripts.run_component --prompt prompts/zero_shot.md --schema src.schema:YourModel
+    python -m scripts.run_component --prompt prompts/route_cot.md --schema src.schema:RouteWithReasoning
     python -m scripts.run_component --list-columns          # if the ticket column is not auto-detected
 
 Every call is logged by src/llm.py in runs/calls.csv (commit it).
@@ -16,6 +16,8 @@ import statistics
 from pathlib import Path
 
 from src import llm
+
+from src.prompts import load, user_message
 
 CANDIDATES = ["ticket", "question", "input", "text", "message", "query", "prompt", "user_input", "case"]
 START, END = "<!-- step2:start -->", "<!-- step2:end -->"
@@ -44,8 +46,8 @@ def main() -> None:
     ap.add_argument("--cases", default="evals/test_cases.csv")
     ap.add_argument("--input-col", default=None)
     ap.add_argument("--id-col", default=None)
-    ap.add_argument("--prompt", default="prompts/zero_shot.md", help="system prompt file")
-    ap.add_argument("--schema", default="src.schema:Answer", help="module:PydanticClass (Member 3)")
+    ap.add_argument("--prompt", default="prompts/route_zero_shot.md", help="prompt file in prompts/")
+    ap.add_argument("--schema", default="src.schema:Route", help="module:PydanticClass")
     ap.add_argument("--model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--temperature", type=float, default=0.0)
@@ -61,13 +63,13 @@ def main() -> None:
     idc = a.id_col or ("id" if "id" in cols else cols[0])
     mod, cls = a.schema.split(":")
     Out = getattr(importlib.import_module(mod), cls)
-    system = Path(a.prompt).read_text(encoding="utf-8")
+    system, template = load(a.prompt)
     cases = data[: a.n]
 
     rows, tin, tout, cost, lat = [], 0, 0, 0.0, []
     for i, c in enumerate(cases, 1):
         cid = str(c.get(idc) or i)
-        r = llm.ask(system, c[col], Out, model=a.model, temperature=a.temperature, case_id=cid)
+        r = llm.ask(system, user_message(template, c[col]), Out, model=a.model, temperature=a.temperature, case_id=cid)
         outcome = "valid first try" if r.first_try_valid else ("valid after re-prompt" if r.ok else "GAVE UP")
         rows.append((cid, r.attempts, outcome, (r.errors[-1] if r.errors else "")[:80].replace("|", "/")))
         tin, tout = tin + r.input_tokens, tout + r.output_tokens
