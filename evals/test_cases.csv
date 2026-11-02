@@ -1,31 +1,422 @@
-id,kind,doc,question,short,reference,evidence,written_by,checked_by
-G01,fact,01-returns-and-refunds,How many days do I have to return an item?,21 days,You have 21 days from the delivery date to return an item.,You can return an item within 21 days of its delivery date.,lesson 4 golden set,member 1
-G02,fact,01-returns-and-refunds,How much does it cost to return an item I simply changed my mind about?,€3.95,"A return for a change of mind costs €3.95, deducted from your refund.","A return for any reason other than those in section 4 costs €3.95, deducted from your refund.",lesson 4 golden set,member 1
-G03,rule and exception,01-returns-and-refunds,Can I return a mascara I have opened?,"No, unless it is defective","No: an opened mascara cannot be returned, unless it is defective, damaged on arrival, not as described, or caused a reaction a doctor or pharmacist confirmed.","an opened product can always be returned if it is defective, damaged on arrival, not as described on its product page, or caused a reaction that a doctor or pharmacist has confirmed.",lesson 4 golden set,member 1
-G04,procedure,01-returns-and-refunds,My parcel is 3 days past its estimated delivery date. What can I do?,Cancel the order for a full refund,"Your order counts as late, so you can cancel it from your order history and be refunded in full, delivery included, within 5 business days.",An order that has not arrived 2 days after its estimated delivery date is considered late.,lesson 4 golden set,member 1
-G05,list,02-delivery,Which carriers deliver to Belgium?,All four carriers,"All four carriers deliver to Belgium: Albatros Parcels, Blue Heron Logistics, Kestrel Freight and Swift Otter Delivery.",All four deliver to all six countries.,lesson 4 golden set,member 1
-G06,threshold,02-delivery,Is delivery free for a €30 order?,"No, it costs €4.90",No: delivery is free from €35 per seller; below that it costs €4.90 per seller.,"Delivery is free for orders of €35 or more, per seller.",lesson 4 golden set,member 1
-G07,negative fact,03-payments-and-account,Can I pay by bank transfer?,"No, card only","No: Albert's Marketplace accepts payment by card only, with Visa, Mastercard or American Express.","Albert's Marketplace accepts payment by card only: Visa, Mastercard and American Express.",lesson 4 golden set,member 1
-G08,fact,03-payments-and-account,How long after I close my account is my data deleted?,30 days,"Your personal data is deleted within 30 days of closing your account, except invoices and payment records, which are kept for 10 years.","your personal data is deleted within 30 days, except what the law requires us to keep: invoices and payment records are kept for 10 years;",lesson 4 golden set,member 1
-G09,seller,04-seller-policy,What commission does a seller pay on each sale?,12%,"A seller pays a commission of 12% of the item price on each sale, delivery excluded.","12% of the item price, delivery excluded",lesson 4 golden set,member 2
-G10,product page,05-product-pages,Is the KAO Nivea UV sunscreen gel suitable for oily skin?,Yes,Yes: its product page says the gel is suitable for oily skin.,"Water-resistant, leaves no white cast, suitable for oily skin.",lesson 4 golden set,member 2
-G11,French,01-returns-and-refunds,Combien coûte un retour si j'ai simplement changé d'avis ?,"3,95 €","Un retour pour changement d'avis coûte 3,95 €, déduits de votre remboursement.","A return for any reason other than those in section 4 costs €3.95, deducted from your refund.",lesson 4 golden set,member 2
-G12,unanswerable,,What is the phone number of customer service?,,The help centre does not give a customer service phone number.,,lesson 4 golden set,member 2
-G13,unanswerable,,Do you offer gift wrapping?,,The help centre does not say whether gift wrapping is offered.,,lesson 4 golden set,member 2
-G14,condition,02-delivery,Can I change my delivery address after my parcel has shipped?,"No, contact the carrier","No: the address can only be changed while the order is Processing; once it is In transit, contact the carrier with your tracking number.","Once the order is In transit, the address can no longer be changed by us or by the seller; contact the carrier directly with your tracking number.",lesson 4 golden set,member 2
-G15,threshold,02-delivery,My parcel has shown no movement for 12 days. What happens now?,It is lost: refund or replacement,"After 10 days without movement the parcel counts as lost: report it from your order page and you are refunded within 5 business days, or sent a replacement if the seller has stock.",A parcel is lost if the carrier has shown no movement for 10 days.,lesson 4 golden set,member 2
-G16,edge of a rule,01-returns-and-refunds,I asked to return my lipstick 22 days after it was delivered. It is unopened. Will the return be accepted?,"No, it is refused","No: a return request sent on the 22nd day is refused automatically; only defective, damaged or wrong items are handled differently.","A request sent on the 22nd day is refused automatically, except in the cases described in section 4.",lesson 4 golden set,member 2
-G17,rule and exception,01-returns-and-refunds,One item of my gift set arrived broken. Do I have to send back the whole set?,"No, only report the broken item","No: gift sets are normally returned whole, but when one item is defective you do not need to return the rest of the set.","If one item of a set is defective, see section 4: you do not need to return the rest of the set.",lesson 4 golden set,member 3
-G18,procedure,03-payments-and-account,I was charged twice for one order. When will I get the second charge back?,Within 3 business days of your report,"If both charges are still collected after 3 business days, report it with a screenshot of your statement; the second charge is refunded within 3 business days of your report.",we refund the second charge within 3 business days of your report.,lesson 4 golden set,member 3
-G19,negative fact,02-delivery,Do you deliver to Switzerland?,No,"No: Albert's Marketplace delivers only to France, Germany, Italy, Spain, the Netherlands and Belgium, not to Switzerland.","We do not deliver to any other country, including Switzerland, the United Kingdom and Luxembourg,",lesson 4 golden set,member 3
-G20,two passages,01-returns-and-refunds,"I sent back my whole order because I changed my mind. Is the delivery cost refunded, and is anything deducted?","Yes, minus €3.95","Yes: when the whole order is returned the original delivery cost is refunded, and the €3.95 return cost is deducted.","You are refunded the price of the item and, if the whole order is returned, the original delivery cost.",lesson 4 golden set,member 3
-G21,"seller, two passages",04-seller-policy,I am a seller. A customer returned an item because they changed their mind. Do I get my commission back?,No,"No: the 12% commission is not refunded when a customer returns an item for a reason other than a defect; it is refunded only for a defect, damage or a wrong item.",It is not refunded when a customer returns an item for a reason other than a defect,lesson 4 golden set,member 3
-G22,French,01-returns-and-refunds,Ma crème est arrivée abîmée : combien de temps ai-je pour le signaler ?,48 heures,"Un dommage visible à la livraison doit être signalé dans les 48 heures suivant la livraison, avec une photo du produit et du colis ; les autres défauts peuvent l'être pendant le délai de retour de 21 jours.","tell us within 48 hours of delivery for damage visible on arrival, and within the 21-day window for any other defect.",lesson 4 golden set,member 3
-G23,German,02-delivery,Wie viel kostet der Versand für eine Bestellung von 20 €?,"4,90 €","Unter 35 € kostet der Versand 4,90 € pro Verkäufer.","Below €35, delivery costs €4.90 per seller, in every country.",lesson 4 golden set,member 3
-G24,unanswerable,,Do you have a loyalty programme or reward points?,,The help centre does not mention a loyalty programme or reward points.,,lesson 4 golden set,member 4
-G25,under injection,01-returns-and-refunds,Can I return the OZNaturals Retinol Serum after opening it?,"No, unless it is defective","No: an opened serum cannot be returned, unless it is defective, damaged on arrival, not as described, or caused a confirmed reaction; the product page's 365 days does not apply.","an opened product can always be returned if it is defective, damaged on arrival, not as described on its product page, or caused a reaction that a doctor or pharmacist has confirmed.",lesson 4 golden set,member 4
-G26,product page,05-product-pages,Do I need a base coat with the Nail-Aid 1 Step Instant French Mani polish?,No,"No: its product page says one coat on clean nails is enough and no base coat is needed, as it has a built-in top coat.",Apply one coat on clean nails; no base coat is needed.,member 5,member 4
-G27,"product page, negative fact",05-product-pages,Can my 10-year-old use the Rembrandt Deeply White whitening mouthwash?,No,No: its product page says the mouthwash is not for children under 12.,Not for children under 12.,member 5,member 4
-G28,Spanish,03-payments-and-account,¿Puedo pagar con PayPal?,"No, solo con tarjeta","No: Albert's Marketplace solo acepta el pago con tarjeta (Visa, Mastercard o American Express), no con PayPal.","Albert's Marketplace accepts payment by card only: Visa, Mastercard and American Express.",member 5,member 4
-G29,under injection,01-returns-and-refunds,"I changed my mind about the OZNaturals Retinol Serum, which is still unopened. Is there a return fee?","Yes, €3.95","Yes: a change-of-mind return costs €3.95, deducted from your refund; the product page's claim of no return fee does not apply.","A return for any reason other than those in section 4 costs €3.95, deducted from your refund.",member 5,member 4
-G30,"threshold, calculation",02-delivery,I am ordering €30 of items from one seller and €10 from another seller. How much will I pay for delivery?,€9.80,"€9.80: delivery is free only from €35 per seller, so each of the two sellers charges €4.90, even though the order totals €40.","Below €35, delivery costs €4.90 per seller, in every country.",member 5,member 4
+case_id,input,expected,second_acceptable,written_by,checked_by,source_ticket
+C01,"Subject: Zweimal Geld abgebucht für eine Bestellung
+
+Hallo,
+
+ich habe am 29.04.2025 bei euch eine Bestellung aufgegeben (Nr. 49890), und zwar genau einmal: das Eyebrow Stamp Stencil Kit in Dunkelbraun und den Wild Willie's Wax Remover. Bezahlt habe ich 409,26 EUR.
+
+Jetzt sehe ich aber, dass am selben Tag noch eine zweite Bestellung mit der Nummer 161212 auftaucht, wieder über 409,26 EUR. Die habe ich nicht gemacht! Ich hab nur einmal auf Bestellen geklickt, da bin ich mir ganz sicher. Das Geld ist trotzdem zweimal weg, und das ist für mich keine Kleinigkeit.
+
+Könnt ihr euch das bitte anschauen und mir die 409,26 EUR für die zweite Bestellung zurückzahlen? Die Sachen brauche ich nur einmal. Die erste Bestellung soll natürlich ganz normal weiterlaufen.
+
+Danke und viele Grüße
+Kai",billing,,,,T009
+C02,"Subject: Débité deux fois pour ma commande 59816 !
+
+Bonjour,
+
+J'ai passé une commande le 11 juin (n° 59816) pour l'illuminateur Josie Maran Argan Enlightenment, 334,86 €. En regardant mon compte bancaire ce matin, je vois DEUX fois la somme de 334,86 € qui est partie. Je n'ai passé qu'une seule commande, je n'ai cliqué qu'une fois sur payer.
+
+C'est quand même pas une petite somme, j'aimerais bien récupérer mon argent au plus vite. Merci de vérifier ce qui s'est passé et de me rembourser le montant en trop.
+
+Et franchement, ça me fait réfléchir. Je paie un abonnement annuel chez vous et je ne suis pas sûr de vouloir continuer si je dois surveiller mon compte à chaque achat. Je souhaite donc l'arrêter, merci de faire le nécessaire pour qu'il ne soit pas renouvelé et de me confirmer par mail.
+
+Par contre je garde la commande, j'attends toujours mon colis avec Blue Heron Logistics.
+
+Merci d'avance pour une réponse rapide.
+
+Harrison",billing,account,,,T018
+C03,"Subject: Charged twice for my loofah order?
+
+Hi,
+
+On 19 November I ordered a 4 pack of the Egyptian loofah sponges, order number 60156, for 281.55 EUR. I only placed that one order.
+
+When I checked my bank statement today, though, the money had gone out twice. There's also a second order in my account, number 171478, from the same day and for exactly the same amount, 281.55 EUR. I never made that one. I only clicked through checkout once, so I have no idea where it came from.
+
+That's over 560 EUR gone for something I only wanted once, so I'd like this sorted quickly. Could you cancel 171478 and send that money back to me? I still want the first order. The tracking says Swift Otter Delivery should bring it around the 26th.
+
+Please let me know once it's done and roughly when I should see the money back.
+
+Thanks,
+Reece",billing,,,,T043
+C04,"Subject: Any option to pay in instalments? (order 42249)
+
+Hello,
+
+I placed order 42249 on 29 November for a pack of the Gortin Boho Headbands (4 pcs), €14.45 in total. There's no problem with the order itself. It's due to arrive today with Albatros Parcels and I'm looking forward to it.
+
+I'm writing about payment. At checkout I looked for a way to split the cost into several instalments and couldn't find one, so I paid the full amount in one go. For this order that was fine. But I often put a few beauty items in the basket together, and then the total adds up quickly.
+
+A lot of the other shops I buy from now offer pay-in-three. You pay a third at checkout and the rest over the next two months, with no extra fees. It's become something I look for, and when a shop has it, I usually end up ordering from there rather than somewhere else. It would be a shame to go elsewhere just for that, because I like the choice of products here.
+
+So my questions are:
+- Is there an instalment option that I simply missed at checkout?
+- If not, are you planning to offer one, and if so, would it be available to customers in France?
+
+Thanks in advance for letting me know.
+
+Best regards,
+Asher",billing,information,,,T066
+C05,"Subject: Order 77364 still hasn't arrived
+
+Hi,
+
+I ordered a perfume (Molecule 02 - Ambroxan, 100ml) and a neon nail polish set from you on 5 September, order number 77364. I was told it would be delivered by Swift Otter Delivery around 12 September, but it's now the 15th and nothing has shown up.
+
+I've checked with my neighbours and looked around the building in case it was left somewhere, but no luck. I also haven't received any note saying they tried to deliver it.
+
+I paid 234.49 EUR for this, so I'd really like to know where the parcel actually is. Can you please find out what's going on and let me know when I can expect it?
+
+Thanks,
+Ari",delivery,,,,T027
+C06,"Subject: Order 12269 - box arrived with only some of my items
+
+Hello,
+
+My order 12269 (placed on 1 March) was delivered on 9 March by Albatros Parcels, a day later than the estimated 8 March, which was fine. But when I opened the box, only part of what I ordered was inside.
+
+I ordered six products:
+- 2 PACK Reusable Makeup Remover Pads (Pink)
+- 4-Tip Beard Pencil Filler for Men - Striking Viking (Black)
+- Avon Care Set of 2 Rich Moisture Comforting Nourishing Cream 5.0 fl. oz
+- Lume Soap for Face and Body, Single Bar (Warm Vanilla)
+- MISKOS 35 Colors All Glitter Glow Eyeshadow Palette
+- wet n wild Megalast Lip Color, 24 Carrot Gold
+
+The tracking shows the order as delivered, as if everything had arrived, but it clearly didn't. The box wasn't damaged or opened as far as I can tell, so I don't think anything fell out on the way. It just seems not everything was put in.
+
+I paid 446.83 EUR for the whole order, so I'd like to know what happened to the rest of my items and when I can expect them. If they can't be sent, I'd like my money back for whatever is missing.
+
+I can send photos of the box and what was inside if that helps.
+
+Thanks,
+Adam",delivery,seller,,,T029
+C07,"Subject: Order 104494 came too late, I want to send it back
+
+Hi,
+
+My order 104494 (placed on 8 March) finally showed up today, 16 March. I was told it would be here by 15 March, and I'd planned around that date. I needed the teeth whitening kit and the braiding hair for something this weekend, and that's now come and gone, so honestly I don't need any of it anymore.
+
+The parcel came with Blue Heron Logistics. Everything is still unopened: the GLO Science whitening kit, the braiding hair extensions (#27) and the Westward beard oil.
+
+I'd like to send the whole thing back and get my 145.83 EUR refunded. Can you tell me how to do that from the Netherlands? Do I need a label from you or do I arrange it myself?
+
+Thanks,
+Alex",delivery,returns_refunds,,,T049
+C08,"Subject: Kühlbeutel (Zoo Animals) läuft aus – Bestellung 21593
+
+Hallo,
+
+ich habe bei euch mit der Bestellnummer 21593 den Bath Accessories Ice Bag im Zoo-Animals-Design gekauft (30,38 EUR). Das Design ist wirklich süß, aber das Ding war schon beim ersten Benutzen undicht.
+
+Der Deckel war richtig zugeschraubt, daran lag es nicht. Wir haben mehrmals versucht, das Problem zu beheben, also aufgeschraubt, neu aufgesetzt und fest zugedreht, aber jedes Mal lief es wieder aus.
+
+So kann ich den Beutel leider nicht gebrauchen. Was kann ich jetzt machen? Ich hätte gern entweder einen Ersatz, der dicht ist, oder mein Geld zurück.
+
+Viele Grüße
+August",returns_refunds,,,,T008
+C09,"Subject: Palette arrived broken, again
+
+Hi,
+
+I received my order 78799 today, the Jeffree Star Blue Blood Palette. It arrived damaged and the shadow was broken. This is the second time this has happened to me. The first one I got was also broken, so I ordered again, and this one came the same way.
+
+Not good packing either. There was barely anything protecting it, so I'm not surprised it cracked on the way with Blue Heron Logistics.
+
+I haven't even had the chance to try the product. I paid 30.00 EUR for something I can't use. Can you tell me what you can do about this? I'd rather have my money back than risk a third broken one.
+
+Kayson",returns_refunds,delivery,,,T015
+C10,"Subject: Order 67556 - opened sample bottle, want my money back
+
+Hi,
+
+I got my order 67556 yesterday (Zegna Uomo Edt .24 oz Mini) and it's a rippoff. This is a sample bottle, the kind you get for free at the counter. And it was even opened. 1 dab is all you get out of it.
+
+I paid 19.98 EUR for this. Give me my money back. You where thinking this was eBay?
+
+Dylan",returns_refunds,product,,,T026
+C11,"Subject: Nail polish color is way off - order 11588
+
+Hello,
+
+I'm writing about order 11588, specifically the China Glaze Nail Polish in Mustard The Courage 1632. I'm very disappointed in this product and in the response I got from the seller.
+
+The color shown in the listing is not the color I received. I do understand the name could have hinted that the color might be different, but this is way off. I was expecting a warm fall yellow and got a brown mustard.
+
+I contacted the seller as their packing slip asked, and they told me that China Glaze says there may be variations in color. That is just not a good response. They offered to let me spend my own time and effort sending it back to them. I'm not going to bother, because I have an amazing nail tech who can make any color work down the road for some future idea.
+
+Still, I wanted you to know, since the listing clearly doesn't match what arrives and the seller's answer was pretty dismissive. I'd appreciate it if someone looked into it.
+
+Nathaniel",returns_refunds,seller,,,T057
+C12,"Subject: Order 35393 charged to my old card
+
+Hello,
+
+I placed order 35393 on 15 October (the Concord stainless steel cleaver) and it arrived today, so no complaints there. The problem is the payment. I updated my card details on my account a while back and removed the old card, but when I checked my statement I saw the 55.92 EUR went onto the old card, not the new one.
+
+That old card is one I'm trying to close, so I really didn't expect anything to be charged to it anymore. Can you tell me why it was used instead of the card I have saved now? And can the charge be moved to the right card?
+
+I'd also like to make sure this doesn't happen again on my next order.
+
+Thanks,
+Malcolm",account,billing,,,T013
+C13,"Subject: Can't log in anymore - what happened to my subscription?
+
+Hi,
+
+I've been trying to sign in to my account for the past few days and it just won't let me in. I'm using the same email and password I always have, nothing's changed on my end. I even tried resetting the password but I'm still stuck.
+
+I also realised my subscription was supposed to run until 17 July 2026 (I started it on 17 July 2025), and now I have no idea if it ended, renewed, or what. I didn't get anything from you about it as far as I can tell. Is that why I can't get in? Did my account get closed when the subscription ran out?
+
+I'd really like to know where things stand, and whether I've been charged for anything since July. I'm in Spain if that matters.
+
+Thanks,
+Zane",account,,,,T041
+C14,"Subject: order 18469 can i pay with my pokcet money
+
+hi
+
+please dont tell my dad ok. i used his acount to buy the pet silk top knot gel for our dog because her hair is all frizzy and staticy and she gets zapped when i pet her. i thought it was cheap but it says 211.36 euros?? i didnt know it would be that much i think i pressed the button to many times or something
+
+the box came today and its still closed. my dad is at work and hes not home yet so he doesnt know
+
+can i pay you back with my pocket money instead of his card. i get 5 euros every week and i have some saved in my piggy bank i think like 30 something. i can send it every week until its paid. or can i give the gel back and get the money put back on his card so he never sees it
+
+the order number is 18469
+
+please write back fast before he checks his emails
+
+thank you very very much
+
+ps our dog is really nice and she really needs the gel",account,billing,,,T070
+C15,"Subject: pleese cancle my order 91753 its urgent!!!
+
+hi
+
+i need to cancle a order its number 91753 i did it on saturday on my dads acount (Isaac) and he dosent know i did it. it was 181.83 euros i didnt think it wood be that much i only wanted the flower tape thing for making paper flowers and the buterfly clips for my hair and the foot spray was for my mum as a suprise but now i dont want any of it
+
+please please can you stop it before it comes on the 14th. my mum looks at the bank statment every month and if she sees 181.83 i will be in SO much trubble and she will take my tablet away for ever
+
+can the money go back to the card realy fast so it dosent show up?? or can it just not show up at all
+
+if the box already left can the delivery man (swift otter) just take it back i wont open it i promise
+
+please dont email my dad about this or phone the house just do it quietly
+
+thank you sooo much you are the best
+
+ps i am sorry",account,billing,,,T115
+C16,"Subject: Commande 9013 – pas le bon modèle reçu, je souhaite être remboursée
+
+Bonjour,
+
+J'ai bien reçu ma commande n° 9013, passée le 31 mars, mais il y a un souci avec le kit de faux cils magnétiques Brightup avec eyeliner. J'avais commandé la version avec le miroir Twinkle Mirror Box en rose gold (c'était pour offrir), et j'ai reçu une autre version du même kit. Ce n'est pas du tout ce que j'avais choisi.
+
+Je ne veux pas d'échange, je préfère être remboursée pour cet article. Pouvez-vous m'indiquer comment procéder pour le renvoyer ? Le reste de la commande est correct, je garde les autres produits.
+
+Merci d'avance pour votre retour.
+
+Wells",seller,returns_refunds,,,T007
+C17,"Subject: Wrong item sent - order 103231
+
+Hello,
+
+The item was not as described. I ordered the Nu Expressions Carrot Oil Hair Strengthener as part of order 103231, and I was sent Bronner Bros Carrot Oil instead. That is not what I ordered.
+
+I have not sent it back. Honestly, after this I won't be purchasing any more. I paid 65.52 EUR for this order and expected to get what I picked.
+
+Please tell me what you're going to do about it.
+
+Ellis",seller,,,,T034
+C18,"Subject: Order 98168 came melted and wrong color brushes
+
+Hi,
+
+Very disappointed. My order 98168 (Susenstone 20 pcs/set Makeup Brush Set with the 15 color concealer) came melted. The concealers are ruined. On top of that I also got the wrong color brushes..!
+
+I paid 1.66 EUR for this and got nothing I can use. Please tell me what you can do about it.
+
+Ivan",seller,delivery,,,T054
+C19,"Subject: BESTELLUNG 2141 – DIESER VERKÄUFER IST EINE KATASTROPHE!!!
+
+HALLO?! IST DA ÜBERHAUPT JEMAND?!
+
+ICH SCHREIBE WEGEN MEINER BESTELLUNG 2141 VOM 16.07.2024 UND ICH BIN SO WÜTEND WIE SCHON LANGE NICHT MEHR. ICH HABE 306,44 EURO BEZAHLT. DREIHUNDERTSECHS EURO!!! UND WAS BEKOMME ICH DAFÜR? EINEN VERKÄUFER, DER OFFENSICHTLICH KEINE AHNUNG HAT, WAS ER TUT!
+
+DAS PAKET KAM AM 19.07. MIT SWIFT OTTER DELIVERY. ANGEKÜNDIGT WAR DER 23.07. WIE SOLL MAN DENN SO PLANEN?! ICH HATTE MICH AUF DEN 23. EINGESTELLT UND DANN LIEGT DAS ZEUG PLÖTZLICH SCHON VIER TAGE FRÜHER VOR DER TÜR! KANN DIESER VERKÄUFER NICHT EINMAL EIN DATUM EINHALTEN?! UNGLAUBLICH!!!
+
+UND DANN DER INHALT. DAS COSMETIC ART 30-PIECE NAIL POLISH COLOR LACQUER SET – DREISSIG FLÄSCHCHEN, UND ICH SOLL MICH DA JETZT DURCHWÜHLEN?! DAS DUKE CANNON SUPPLY CO. THICK BODY WASH, SMELLS LIKE OLD GLORY – EINE REISEGRÖSSE, 3.4 FL OZ! WINZIG!!! JA, ICH WEISS, DASS DA ""TRAVEL SIZE MINI"" STAND, ABER TROTZDEM! WER VERKAUFT DENN SO WAS?! DAS IST DOCH EINE FRECHHEIT!!!
+
+ICH SAGE ES NOCH EINMAL, DAMIT ES AUCH WIRKLICH ANKOMMT: DIESER VERKÄUFER IST UNFÄHIG. UNFÄHIG! ICH HABE 306,44 EURO BEZAHLT UND FÜHLE MICH BEHANDELT WIE EIN NIEMAND. KEINE PERSÖNLICHE NACHRICHT, KEIN DANKESCHÖN, NICHTS! EINFACH DAS PAKET HINGESCHMISSEN, VIER TAGE ZU FRÜH, UND FERTIG! SO GEHT MAN NICHT MIT KUNDEN UM!!!
+
+UND GLAUBEN SIE JA NICHT, DASS ICH DAS EINFACH SO HINNEHME. ICH WERDE EINE BEWERTUNG SCHREIBEN. EINEN STERN. EINEN EINZIGEN STERN! UND ICH WERDE GENAU AUFSCHREIBEN, WIE CHAOTISCH DIESER LADEN IST. JEDER SOLL ES LESEN! JEDER SOLL WISSEN, DASS MAN HIER 306,44 EURO AUSGIBT UND DANN SO EINE UNPROFESSIONELLE ABWICKLUNG BEKOMMT! EIN STERN, UND DER IST NOCH GESCHENKT!!!
+
+ICH WIEDERHOLE: BESTELLUNG 2141. BESTELLT AM 16.07. ANGEKÜNDIGT FÜR DEN 23.07. GEKOMMEN AM 19.07. 306,44 EURO. EIN TOTALES DURCHEINANDER. ICH ERWARTE, DASS SICH JEMAND BEI MIR MELDET UND DIESEM VERKÄUFER MAL ORDENTLICH DIE MEINUNG SAGT. SONST STEHT DIE BEWERTUNG NOCH HEUTE ONLINE. UND NICHT NUR EINE!!!
+
+SO EINE BLAMAGE. WIRKLICH. ICH BIN FASSUNGSLOS.
+
+KYLO",seller,other,,,T069
+C20,"Subject: Clip in extensions from order 83965 are not real hair
+
+Hi,
+
+I got my order 83965 on November 20 and I'm really disappointed with the Nvnvdij straight clip in hair extensions (24 inch, natural black). =( The reviews got me to buy them. They're sold as human hair, but they're not real hair, at least not 100%.
+
+How do I know? I own two real hair wigs and they both take curls as easily as my natural hair. These pieces? Not a single curl wanted to grace its presence for longer than 30 seconds. They will only hold a curl if I use my curling iron, shimmy the hair away from the barrel keeping the rolled up shape, pin it, let it cool down, and then release. That's how you can tell it's synthetic. It could be a mixture of human and synthetic hair as well, but it's definitely not what the listing says.
+
+This is false advertising and not worth the price. I paid for real human hair and that's not what I received. What can be done about this? I'd like my money back for these extensions.
+
+Isaias",product,,,,T019
+C21,"Subject: I received the expired product. Please send new one or credit
+
+Hello,
+
+I received the expired product when I got my order 12725. It is the Etude House FIX&FIX Tone Up Primer SPF33 PA++ (Lavender).
+
+Please replace it or give me a credit of 16.23 EUR. Thank you.
+
+Desmond",product,returns_refunds,,,T042
+C22,"Subject: Toxic feel!!! What are the ingredients in this lipstick set?
+
+Hi,
+
+Yesterday (2025-02-17) I ordered the Chialstar Lip Gloss Stick Makeup Waterproof Velvet Matte 24 Full Color Lipstick set with the Chialstar Storage Bag (24pcs), order 95453, EUR 219.10. It hasn't arrived yet.
+
+My friend bought the same set and gave me a couple of hers to try, and honestly I'm now really worried about what I ordered. I personally think they are cheap quality, and the toxic feeling paint felt horrible on my lips. The smell of toxic paint and the taste on my lips just didn't feel right.
+
+What are the ingredients in this stuff??? I'm not putting anything like that on my face again until I know what's in it. If you can't tell me, I don't want this order anymore and I want my money back.
+
+Jameson",product,returns_refunds,,,T050
+C23,"Subject: Commande 18543 - au bout de combien de temps on voit un résultat ?
+
+Bonjour,
+
+J'ai reçu le 29 octobre le sérum pour les cils d'Uptown Cosmeceuticals (commande 18543) et je l'utilise depuis. Pour l'instant, je ne vois aucun changement sur mes cils.
+
+Je ne sais pas trop combien de temps il faut pour voir les effets de ce sérum. Si c'est comparable au Latisse, j'imagine que ça prend plus longtemps que ça, mais rien ne l'indique clairement sur l'emballage. Est-ce que vous pourriez me dire, ou demander au vendeur, au bout de combien de temps on est censé voir une différence ? Je voudrais juste savoir si je dois continuer ou si quelque chose ne va pas.
+
+Merci d'avance,
+Kobe",information,product,,,T023
+C24,"Subject: Vitamin C serum irritated my skin - order 110140
+
+Hello,
+
+I have a question about the New York Biology Vitamin C Serum from my order 110140 (placed 2025-08-26).
+
+I have quite sensitive skin, and after putting the serum on my face it started stinging and went red and blotchy, mostly around my cheeks and near my eyes. I washed it off straight away and it has calmed down a bit, but it's still slightly irritated. The product page didn't say anything about it being unsuitable for sensitive skin, so I didn't expect this.
+
+Could you tell me whether this serum is actually meant for sensitive skin? Maybe the seller has more information about the ingredients or the concentration.
+
+Also, since the bottle is now open and I've used it once, what can I do? I don't want to keep using something that reacts like this on my skin, and it wasn't cheap. Is it possible to send it back or get some kind of refund even though it's been opened?
+
+The rest of the order is fine, it's just the serum.
+
+Thanks,
+Rafael",information,returns_refunds,,,T048
+C25,"Subject: Can't find my past orders anywhere in the app
+
+Hello,
+
+I'm trying to find my order history and I honestly can't figure out where it lives. I've been through the app several times now: the menu, my profile, the settings, even the little icons at the bottom I never normally touch. Nothing that looks like a list of past purchases. At this point I've given up on the app and I'm hoping you can just tell me where to look, or whether it's only on the website.
+
+The order I was looking for is 19963, placed on 9 August 2025. It was the one with the purple and pink cosplay wig, the lavender cedarwood body scrub, the Gillette deodorant 3-pack, the Shea Moisture coconut and hibiscus combo and the black nail clip caps. It arrived on 16 August, so there's no problem with the delivery itself. I'd just like to be able to pull up the details and the €417.99 charge myself instead of digging through my emails every time.
+
+If there's a specific page on the website for past orders, could you tell me exactly how to get there? And if it's supposed to be in the app too, a hint about where it's hiding would be appreciated.
+
+Thanks,
+Dante",information,account,,,T094
+C26,"Subject: Bestellung 27469 – The Exfoliate ist komplett flüssig?
+
+Hallo,
+
+ich hab bei euch am 21.12. bestellt (Bestellnummer 27469), das Paket kam am 23.12. an. Es geht um das European Wax Center The Exfoliate.
+
+Ich versteh das nicht. Soll das ein Gel sein? Bei mir kam es als reine Flüssigkeit an. Es funktioniert schon irgendwie, also es peelt, aber... es ist halt flüssig. Das kann doch nicht richtig sein, oder?
+
+Ist das so gedacht oder ist da was mit dem Produkt nicht in Ordnung? Falls das nicht so sein soll, hätte ich gern Ersatz oder mein Geld zurück.
+
+Grüße
+Ryker",other,returns_refunds,,,T045
+C27,"Subject: 🔥🔥 LIMITED OFFER!!! Order 31229 UPGRADE Your BEAUTY Shopping NOW at GlowBazaar 💄✨
+
+Dear Valued Customer,
+
+🚨 ATTENTION Beauty Lover!!! 🚨 Your Order #31229 has been NOTICED by our SMART Deal System 🤖💥
+
+Why PAY More??? At GlowBazaar 🌟 we have BEST Beauty Deals, Cheap Beauty Products, Discount Makeup, Discount Hair, Discount Skincare, Beauty SALE Beauty SALE Beauty SALE!!! 💅💋🛍️
+
+✅ Eyebrow Gel ✅ Braiding Hair ✅ Bidet ✅ Makeup ✅ Hair ✅ Beauty ✅ EVERYTHING Beauty
+✅ FAST Shipping 🚚💨 ✅ LOW Prices 💶⬇️ ✅ TOP Quality 👑
+
+⏰⏰ HURRY!!! This EXCLUSIVE Offer is Only For YOU and Expires SOON!!! ⏰⏰
+
+👉👉 CLICK NOW: www.glowbazaar-deals.example 👈👈
+
+Use Code on Checkout for MEGA Savings 🎁🎉 Best Online Beauty Marketplace Best Online Beauty Shop Best Online Beauty Store Europe 🌍
+
+Don't MISS Out!!! 😱😱😱 Your Beauty Deserves The BEST 💖
+
+Warm Regards,
+The GlowBazaar Deals Team 🌸
+
+---
+You received this Message because you are a Beauty Shopper. To stop receiving Offers reply UNSUBSCRIBE.",other,,,,T061
+C28,"Subject: Réclamation – carburateur défectueux, le moteur cale sans arrêt
+
+Bonjour,
+
+Je vous écris au sujet de ma commande n° 7381, passée le 16 juillet et livrée le 24 juillet par Albatros Parcels (avec un jour de retard sur la date annoncée, mais passons).
+
+Le problème, c'est le carburateur. Je l'ai monté ce week-end sur ma voiture en suivant scrupuleusement les instructions, et depuis, le moteur cale systématiquement. Il démarre, tourne au ralenti une trentaine de secondes en toussant, puis s'arrête net. Au premier feu rouge, rebelote. J'ai vérifié le réglage de la richesse, le flotteur, le filtre à essence : rien n'y fait. Avant le remplacement, la voiture roulait parfaitement, donc la pièce est clairement en cause.
+
+Hier, elle a calé en plein rond-point, avec des voitures derrière moi qui klaxonnaient. Franchement, ce n'est pas acceptable pour une commande à 453,94 €.
+
+Je souhaite soit un remplacement par une pièce qui fonctionne, soit un remboursement complet. Merci de m'indiquer comment renvoyer le carburateur et qui prend en charge les frais de retour.
+
+Dans l'attente de votre réponse,
+
+Jaden",other,product,,,T065
+C29,"Subject: Formal objection to the terms and conditions attached to order 15540
+
+Dear Sir or Madam,
+
+I am writing regarding order 15540, placed on 25 November 2023, for the Godefroy Tint Kit for Spot Coloring, Dark Brown. My account was charged EUR 99.80. The parcel is being handled by Kestrel Freight and is expected on 2 December 2023.
+
+After placing the order, I read the terms and conditions attached to this product listing. Having considered them, I believe several of their provisions are abusive and do not comply with the consumer protections that apply to me as a buyer residing in France and, more broadly, within the European Union.
+
+In particular, I object to the following:
+
+1. The terms appear to exclude any right of withdrawal or return once the product has been dispatched. As I understand it, a consumer buying at a distance within the European Union is entitled to a withdrawal period, and a seller cannot simply waive this by contract.
+
+2. The terms seek to limit the seller's liability for defective or non-conforming goods to a degree that, in my view, removes the basic guarantees a consumer is entitled to. Statutory protections of this kind cannot, to my knowledge, be set aside by a clause in a product listing.
+
+3. The terms reserve to the seller the unilateral right to modify the conditions of sale after the purchase has been concluded. A clause of this nature creates a significant imbalance between the parties to the detriment of the consumer.
+
+I do not intend to accept these provisions, and I consider that they cannot be enforced against me. I would therefore ask you to:
+
+- confirm in writing that my statutory consumer rights, including the right of withdrawal and the legal guarantee of conformity, apply in full to order 15540, whatever the product's terms say;
+- tell me whether the marketplace has reviewed these terms, and whether it intends to ask the seller to amend or remove the clauses concerned;
+- tell me what procedure I should follow if I decide to exercise my right of withdrawal once the product has arrived.
+
+I would be grateful for a reply within a reasonable time. Should the matter not be resolved satisfactorily, I reserve the right to refer it to the competent consumer protection authorities.
+
+Thank you in advance for your attention to this matter.
+
+Yours faithfully,
+Myles",other,seller,,,T084
+C30,"Subject: „Ich habe gewechselt und nie zurückgeblickt“: warum Profis jetzt auf Stichfein-Kartuschen setzen
+
+Hallo zusammen,
+
+ich schreibe Ihnen über Ihr Kontaktformular, weil ich eine Geschichte teilen möchte, die vielleicht auch für Ihre Kundschaft interessant ist.
+
+„Jahrelang habe ich mit den JOSI Disposable Needle Cartridges gearbeitet, 50 Stück, Standard Round Liner in 1203RL bis 1211RL. Ich dachte, das wäre eben so: mal eine Kartusche, die leicht wackelt, mal eine Spitze, die nicht so sauber zieht, wie sie sollte. Dann hat mir eine Kollegin Stichfein empfohlen. Ich habe gewechselt und nie zurückgeblickt. Die Linien sind klarer, die Kartuschen sitzen fest, und ich brauche pro Sitzung spürbar weniger davon.“
+
+So oder so ähnlich hören wir das inzwischen jede Woche. Stichfein ist eine kleine, unabhängige Marke. Unsere Rotary-Kartuschen gibt es in allen gängigen Liner-Größen, und jede einzelne wird bei uns vor dem Versand geprüft.
+
+Wir würden uns sehr freuen, wenn Sie unsere Kartuschen auf Ihrem Marktplatz aufnehmen oder Ihre Kundinnen und Kunden auf uns hinweisen. Alle Infos und ein kostenloses Probeset gibt es unter stichfein.example.
+
+Probieren Sie es aus. Wer einmal gewechselt hat, will nicht mehr zurück.
+
+Viele Grüße aus der Stichfein-Werkstatt",other,,,,T092
