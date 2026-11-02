@@ -8,19 +8,19 @@ fictional European beauty marketplace of the LLM Fundamentals, Prompting & API
 Integration course (MSA-DATI07-08, Albert School).
 
 It starts almost empty. Every lesson adds a layer on top of the previous one. By
-the end of the course it holds the component your group defends orally: one of
+the end of the course it holds the component the group defends orally. The course alternatives were:
 - a prompt-driven **classifier** (support tickets)
 - a **structured-extraction** tool (product reviews)
 - a **retrieval** layer that answers from the company's own documents
-
-with reproducible code, a comparison of prompting strategies on 30 test cases,
+The completed project will include reproducible code, a comparison of prompting strategies on 30 test cases,
 an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 ## Team
 
 | Name | GitHub | Role |
 |---|---|---|
-| Caillaud Jérémy | CLDprog | X || Haddadi Driss | Drisshadd | X |
+| Caillaud Jérémy | CLDprog | To be confirmed |
+| Haddadi Driss | Drisshadd | To be confirmed |
 | Van Zuylen Van Nyevelt Hugo | hugozyn | Project definition and documentation; presentation assembly later |
 | Bordais Jules | | |
 | Fifth member: to be confirmed | To be confirmed | To be confirmed |
