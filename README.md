@@ -9,7 +9,7 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Caillaud Jérémy | CLDprog | To be confirmed |
+| Caillaud Jérémy | CLDprog | schéma et prompts - format des réponses, validation et prompts zero-shot, few-shot et chain-of-thought |
 | Haddadi Driss | Drisshadd | To be confirmed |
 | Van Zuylen Van Nyevelt Hugo | hugozyn | Project definition and documentation; presentation assembly later |
 | Bordais Jules | Julesbordais| To be confirmed|
