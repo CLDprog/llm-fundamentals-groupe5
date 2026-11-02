@@ -93,3 +93,10 @@ public datasets; their licence and attribution are stated there.
   remain the course author's intellectual property. Do not reuse them outside
   the course.
 - **Your work:** what your group writes here belongs to your group.
+
+## API key and model calls
+- Copy `.env.example` to `.env` and put **your own** key in `OPENAI_API_KEY` (for OpenRouter also set `OPENAI_BASE_URL=https://openrouter.ai/api/v1`). Never a teammate's key, never in code.
+- `.env` is in `.gitignore` and must never be committed. `src/llm.py` creates the client with no key argument.
+- `src/llm.py` is the only module that calls the API; every call is logged in `runs/calls.csv`.
+- If a key is ever pushed, tell the school coordinator at once so it can be revoked.
+- Deleting the commit does **not** help: the key stays in the Git history.
