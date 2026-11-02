@@ -1,5 +1,8 @@
 # Albert's Marketplace LLM component: group repo
 
+**Chosen component: support-ticket classifier**, to help support staff triage requests. The implementation and measured results are forthcoming; see `docs/component.md` and decision record 0001.
+
+
 This repository is your group's LLM component for **Albert's Marketplace**, the
 fictional European beauty marketplace of the LLM Fundamentals, Prompting & API
 Integration course (MSA-DATI07-08, Albert School).
@@ -17,10 +20,18 @@ an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 | Name | GitHub | Role |
 |---|---|---|
-| Caillaud Jérémy | CLDprog | X |
-| Haddadi Driss | Drisshadd | X |
-| Van Zuylen Van Nyevelt Hugo | | |
+| Caillaud Jérémy | CLDprog | X || Haddadi Driss | Drisshadd | X |
+| Van Zuylen Van Nyevelt Hugo | hugozyn | Project definition and documentation; presentation assembly later |
 | Bordais Jules | | |
+| Fifth member: to be confirmed | To be confirmed | To be confirmed |
+
+The course instructions specify groups of three or four. Our group has five; an exception was granted because the class has an odd number of students.
+
+## Installation and use
+
+Installation and commands for running one input, evaluation and tests will be documented when the corresponding code and dependencies exist and have been verified.
+
+
 
 ## How this repo grows
 
@@ -51,6 +62,9 @@ teaching team. Review and merge them like any other change.
   parameters and the test file. A model does not give the same answer twice.
 
 ## Your API key
+
+Keep `.env` next to `.env.example` and excluded from Git. If a key is published, immediately notify the school coordinator so it can be revoked; deleting the commit is insufficient.
+
 
 **Each of you has your own key, with a spending limit:** an Anthropic key
 (`sk-ant-…`) or an OpenRouter key (`sk-or-…`), which reaches the same Claude
