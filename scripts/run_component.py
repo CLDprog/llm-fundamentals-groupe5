@@ -71,19 +71,26 @@ def main() -> None:
         cid = str(c.get(idc) or i)
         r = llm.ask(system, user_message(template, c[col]), Out, model=a.model, temperature=a.temperature, case_id=cid)
         outcome = "valid first try" if r.first_try_valid else ("valid after re-prompt" if r.ok else "GAVE UP")
-        rows.append((cid, r.attempts, outcome, (r.errors[-1] if r.errors else "")[:80].replace("|", "/")))
+        # the label the model chose, compared with the one a person wrote
+        got = getattr(r.data, "label", "(none)") if r.ok else "(none)"
+        right_strict = got == c["expected"]
+        right_either = right_strict or got == c["second_acceptable"]
+        rows.append((cid, r.attempts, outcome, (r.errors[-1] if r.errors else "")[:80].replace("|", "/"),
+                     c["expected"], got, right_strict, right_either))
         tin, tout = tin + r.input_tokens, tout + r.output_tokens
         lat.append(r.latency_s)
         cost = None if (cost is None or r.cost_usd is None) else cost + r.cost_usd
 
     n = len(cases)
-    first = sum(o == "valid first try" for _, _, o, _ in rows)
-    rep = sum(o == "valid after re-prompt" for _, _, o, _ in rows)
-    gave = sum(o == "GAVE UP" for _, _, o, _ in rows)
+    first = sum(x[2] == "valid first try" for x in rows)
+    rep = sum(x[2] == "valid after re-prompt" for x in rows)
+    gave = sum(x[2] == "GAVE UP" for x in rows)
+    err_strict = sum(not x[6] for x in rows)   # wrong against the main label
+    err_either = sum(not x[7] for x in rows)   # wrong even with the second acceptable label
     block = f"""{START}
 ### Step 2 run: the first {n} test cases through `src/llm.py`
 
-**First-try error rate: {(n - first) / max(1, n):.0%}** ({n - first} of {n} answers were not valid on the first attempt).
+**Error rate: {err_either} of {n} ({err_either / max(1, n):.0%}) counting the second acceptable label; {err_strict} of {n} ({err_strict / max(1, n):.0%}) against the main label only.** {n - first} of {n} answers were not valid on the first try.
 
 | Fact | Value |
 |---|---|
@@ -103,9 +110,10 @@ def main() -> None:
 
 Raw log, one row per API call: `runs/calls.csv`.
 
-| Case | Attempts | Outcome | Last error |
-|---|---|---|---|
-""" + "\n".join(f"| {i} | {k} | {o} | {e} |" for i, k, o, e in rows) + f"\n{END}\n"
+| Case | Expected | Got | Right | Attempts | Outcome | Last error |
+|---|---|---|---|---|---|---|
+""" + "\n".join(f"| {i} | {exp} | {got} | {'yes' if ok_e else 'NO'} | {k} | {o} | {e} |"
+                for i, k, o, e, exp, got, ok_s, ok_e in rows) + f"\n{END}\n"
 
     p = Path(a.component_md)
     md = p.read_text(encoding="utf-8")
