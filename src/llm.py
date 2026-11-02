@@ -4,6 +4,9 @@ Owner: Member 2 (API integration).
 
 What it guarantees:
 - The client is created WITHOUT a key argument: the key comes from the environment (.env) only.
+  Two provider families are supported so the judge can differ from the generator (self-enhancement control):
+  model names starting with "claude" use the Anthropic SDK (ANTHROPIC_API_KEY); all others use the
+  OpenAI-compatible SDK (OPENAI_API_KEY, optional OPENAI_BASE_URL e.g. OpenRouter).
 - One retry layer (this one). SDK retries are off (max_retries=0). Only transient errors are retried
   (429 rate limit, timeout/connection, 5xx) with full-jitter exponential backoff; 4xx errors are never retried.
 - stop/finish reason is checked BEFORE the text is trusted (e.g. "length" = cut off -> rejected).
@@ -56,6 +59,7 @@ LOG_FIELDS = ["timestamp_utc", "model", "case_id", "attempt", "api_retries", "in
               "cost_usd", "latency_s", "stop_reason", "validation_passed", "error"]
 _lock = threading.Lock()
 _client = None
+_anthropic = None
 
 
 # ---------------------------------------------------------------- client
@@ -70,6 +74,40 @@ def get_client():
             raise RuntimeError("OPENAI_API_KEY is not set. Copy .env.example to .env and add YOUR key.")
         _client = OpenAI(max_retries=0, timeout=TIMEOUT_S)  # our retry layer is the only one
     return _client
+
+
+def get_anthropic_client():
+    global _anthropic
+    if _anthropic is None:
+        from anthropic import Anthropic
+
+        if not os.getenv("ANTHROPIC_API_KEY"):
+            raise RuntimeError("ANTHROPIC_API_KEY is not set. Add YOUR key to .env.")
+        _anthropic = Anthropic(max_retries=0, timeout=TIMEOUT_S)  # no key argument, one retry layer (ours)
+    return _anthropic
+
+
+def _is_openrouter() -> bool:
+    return "openrouter" in os.getenv("OPENAI_BASE_URL", "").lower()
+
+
+def _complete(client, model: str, messages: list[dict], temperature: float, max_tokens: int):
+    """One raw API call -> (text, input_tokens, output_tokens, stop_reason, reported_cost)."""
+    if model.lower().startswith("claude"):
+        client = client if hasattr(client, "messages") else get_anthropic_client()
+        system = next((m["content"] for m in messages if m["role"] == "system"), "")
+        r = client.messages.create(model=model, system=system, temperature=temperature, max_tokens=max_tokens,
+                                   messages=[m for m in messages if m["role"] != "system"])
+        text = "".join(getattr(b, "text", "") for b in r.content)
+        return text, int(r.usage.input_tokens), int(r.usage.output_tokens), str(r.stop_reason or "unknown").lower(), None
+    client = client if hasattr(client, "chat") else get_client()
+    kw: dict = {"extra_body": {"usage": {"include": True}}} if _is_openrouter() else {}  # only OpenRouter knows it
+    r = client.chat.completions.create(model=model, messages=messages, temperature=temperature,
+                                       max_tokens=max_tokens, response_format={"type": "json_object"}, **kw)
+    ch, u = r.choices[0], r.usage
+    return (ch.message.content or "", int(getattr(u, "prompt_tokens", 0) or 0),
+            int(getattr(u, "completion_tokens", 0) or 0), str(ch.finish_reason or "unknown").lower(),
+            getattr(u, "cost", None))
 
 
 # ---------------------------------------------------------------- errors / retry
@@ -169,7 +207,6 @@ def ask(system: str, user: str, output_model: Type[BaseModel], *, model: str = D
 
     `examples`: optional few-shot turns [{"role": "user"|"assistant", "content": ...}, ...] (Member 3).
     """
-    client = client or get_client()
     schema = json.dumps(output_model.model_json_schema(), ensure_ascii=False)
     sys_msg = (f"{system}\n\nReturn ONLY one JSON object, no markdown, that validates against this JSON Schema:\n"
                f"{schema}")
@@ -181,9 +218,8 @@ def ask(system: str, user: str, output_model: Type[BaseModel], *, model: str = D
         res.attempts = attempt
         t0 = time.perf_counter()
         try:
-            r, retries = with_retries(lambda: client.chat.completions.create(
-                model=model, messages=messages, temperature=temperature, max_tokens=max_tokens,
-                response_format={"type": "json_object"}, extra_body={"usage": {"include": True}}), sleep=sleep)
+            (text, tin, tout, stop, reported), retries = with_retries(
+                lambda: _complete(client, model, messages, temperature, max_tokens), sleep=sleep)
         except Exception as exc:  # non-retryable or retries exhausted: logged, clean failure
             err = f"API {type(exc).__name__}: {str(exc)[:200]}"
             log_call(model=model, case_id=case_id, attempt=attempt, api_retries=getattr(exc, "api_retries", ""),
@@ -191,12 +227,7 @@ def ask(system: str, user: str, output_model: Type[BaseModel], *, model: str = D
             res.errors.append(err)
             return res
         latency = time.perf_counter() - t0
-        choice = r.choices[0]
-        text = choice.message.content or ""
-        stop = str(choice.finish_reason or "unknown").lower()
-        u = r.usage
-        tin, tout = int(getattr(u, "prompt_tokens", 0) or 0), int(getattr(u, "completion_tokens", 0) or 0)
-        c = cost_usd(model, tin, tout, getattr(u, "cost", None))
+        c = cost_usd(model, tin, tout, reported)
         res.input_tokens += tin
         res.output_tokens += tout
         res.latency_s += latency
