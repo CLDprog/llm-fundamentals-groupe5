@@ -8,14 +8,14 @@ Albert's Marketplace is a fictional European beauty marketplace. The component h
 
 ## Which component
 
-A prompt-driven classifier fits the bounded task of assigning a ticket to a defined category. Its predictions can be compared with checked reference labels. The categories remain to be defined.
+A prompt-driven classifier fits the bounded task of assigning a ticket to a defined category. Its predictions can be compared with checked reference labels. The existing schema in `src/schema.py` outlines eight classifications: `billing`, `delivery`, `returns_refunds`, `account`, `seller`, `product`, `information` and `other`. It yields a `label`, a `confidence` from 0 to 1 and a `second_label`, which can be null. If confidence falls below 0.7, a distinct `second_label` is required. The chain-of-thought schema also includes `reasoning`. These are implementation rules, not measured performance; their suitability remains to be evaluated.
 
 ## Inputs and outputs
 
 | | Description |
 |---|---|
 | Input | One support ticket's text; exact fields remain to be defined. |
-| Output | A suggested category from a defined set; the final schema remains to be defined. |
+| Output | A suggested `label`, `confidence` and nullable `second_label`; the chain-of-thought schema also includes `reasoning`. |
 | Data used | The repository README mentions 120 labelled support tickets in the company repository. The actual file, version, checksum, labels and suitability remain to be verified before use. |
 | Scope and limits | Assist triage, not resolve tickets or make binding customer decisions. Ambiguous or multi-topic tickets can be misclassified; handling and checks remain to be defined. |
 
