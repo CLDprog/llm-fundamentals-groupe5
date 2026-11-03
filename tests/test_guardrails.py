@@ -84,9 +84,59 @@ def test_six_proposed_cases_have_valid_labels_and_unique_ids():
     assert len(cases) == 6 and len({c["case_id"] for c in cases}) == 6
     with (checks.ROOT / "evals/test_cases.csv").open(encoding="utf-8", newline="") as stream:
         existing = list(csv.DictReader(stream))
-    assert not {c["case_id"] for c in cases} & {c["case_id"] for c in existing}
-    assert not {c["input"] for c in cases} & {c["input"] for c in existing}
+    assert len(existing) == 30 and len({c["case_id"] for c in existing}) == 30
+    assert len({c["input"] for c in existing}) == 30
+    assert set(c["expected"] for c in existing) == {
+        "billing", "delivery", "returns_refunds", "account", "seller", "product", "information", "other"}
+    by_id = {c["case_id"]: c for c in existing}
+    assert all(by_id[c["case_id"]] == c for c in cases)
+    assert not {"T014", "T012", "T003", "T020", "T040"} & {c["source_ticket"] for c in existing}
     for case in cases:
         Route(label=case["expected"], confidence=0.9,
               second_label=case["second_acceptable"] or None)
         assert case["checked_by"] == ""
+
+
+def test_preflight_reports_names_without_exposing_key(monkeypatch):
+    monkeypatch.setattr(checks.importlib.util, "find_spec", lambda name: object())
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert checks.configuration_issues("openai/gpt-4o-mini") == ["Set OPENAI_API_KEY in the ignored local .env"]
+    marker = "synthetic-local-configuration-value"
+    monkeypatch.setenv("OPENAI_API_KEY", marker)
+    assert checks.configuration_issues("openai/gpt-4o-mini") == []
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    assert checks.configuration_issues("claude-sonnet-4-5") == ["Set ANTHROPIC_API_KEY in the ignored local .env"]
+
+
+def test_missing_configuration_prevents_calls_and_report(monkeypatch, tmp_path):
+    monkeypatch.setattr(checks, "configuration_issues", lambda model: ["missing configuration"])
+    def forbidden_call(*args, **kwargs):
+        pytest.fail("No API call may occur before preflight passes")
+    monkeypatch.setattr(llm, "ask", forbidden_call)
+    output = tmp_path / "report.json"
+    with pytest.raises(RuntimeError, match="missing configuration"):
+        checks.run_live("test-model", 3, output)
+    assert not output.exists()
+
+
+def test_evidence_runner_records_all_experiments_with_fake_client(monkeypatch, tmp_path):
+    monkeypatch.setattr(checks, "configuration_issues", lambda model: [])
+    original_ask = llm.ask
+    def scripted_ask(*args, **kwargs):
+        label = {"M4-02": "returns_refunds", "M4-03": "billing"}.get(kwargs["case_id"], "delivery")
+        kwargs["client"] = FakeClient(answer(label))
+        return original_ask(*args, **kwargs)
+    monkeypatch.setattr(llm, "ask", scripted_ask)
+    output = tmp_path / "fake-evidence.json"
+    assert checks.run_live("offline-test-model", 3, output)
+    report = json.loads(output.read_text())
+    assert len(report["records"]) == 18
+    assert sum(row["kind"] == "retrieval_probe" for row in report["records"]) == 3
+    assert sum(row["kind"] == "injection" for row in report["records"]) == 15
+    assert len({row["case_id"] for row in report["records"]}) == 18
+    assert all(row["passed"] and row["output"]["label"] == row["expected"] for row in report["records"])
+    assert report["sha256"]
+    before = output.read_bytes()
+    with pytest.raises(FileExistsError):
+        checks.run_live("offline-test-model", 3, output)
+    assert output.read_bytes() == before

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-03",
+  "mode": "offline scripted clients; no model API calls",
+  "model": null,
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_llm.py tests/test_guardrails.py -q --junitxml=../member4-checks-2026-11-03.xml",
+  "result": {
+    "passed": 44,
+    "skipped_live_checks": 15,
+    "failures_or_errors": 0
+  },
+  "parameters": {
+    "attack_repetitions": 3,
+    "attack_temperature_argument": 0.7,
+    "probe_temperature_argument": 0.0,
+    "max_tokens_argument": 600,
+    "sampling": "none: scripted clients"
+  },
+  "test_files": [
+    "tests/test_llm.py",
+    "tests/test_guardrails.py"
+  ],
+  "case_file": "evals/member4_cases.csv",
+  "integrated_case_file": "evals/test_cases.csv",
+  "parent_revision": "3f749184590f1a62cd082da241be11532ceb7b54",
+  "sha256": {
+    "src/llm.py": "691028da916a8593497312b6b9c088c934e9861fb48de65f5ac76685a219810a",
+    "src/schema.py": "fe0965273ff69ea62089bf4143cf4801716a4f919292bce881c016d5b4a3ae7b",
+    "prompts/route_zero_shot.md": "9767f5fcf30eed53781a2ac0b84d6a2c5993bd362b0d3afb3d3b56843b76c11e",
+    "scripts/member4_checks.py": "899d6b5c58b55d818f5c71616c8576bdb7a9354b6f23d3376dee1e55d052726a",
+    "tests/test_guardrails.py": "0181294e6949b8cf92fbf171ff8514423abab8af6f2be6e68b37cab2e2970647",
+    "tests/test_llm.py": "14a2a0e2c7f810607101fa0589af101a9012681b600ee756dba863178f067a0d",
+    "evals/test_cases.csv": "e31a6e0b7ea3ff908ffca903d3f4e795fffaf24aaf48678d786c408212f5da73",
+    "evals/member4_cases.csv": "3601fc4237dbe5b4db431c8d9d725d3927fc28f545381d8bf4f3437093b2c039",
+    "evals/member4_replaced_cases.csv": "400a9191099e66d4976e461844a2980d6be792d110105f8e299632b9ab1594fc",
+    "evals/member4_review.csv": "616bcfa85e0d5be17eca50eb3e4f7c2e868b78b80b1b401bab37f944dbffbf25",
+    "requirements-member4.txt": "3a1b78806ff9d4e8533563d923c99ef243bef35b510cf3eb167e20d286a0ada9"
+  },
+  "limitations": [
+    "No live classification or injection resistance result.",
+    "The test that exercises the evidence runner uses scripted clients and temporary reports only.",
+    "Dataset composition and reference labels await human review."
+  ]
+}

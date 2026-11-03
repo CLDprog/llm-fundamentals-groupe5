@@ -36,8 +36,21 @@ surrounding text, so schema validity alone is insufficient.
 
 ## Reproduce
 
-From the repository root, with Python, pytest, Pydantic 2, python-dotenv and the SDK
-for the chosen provider installed:
+From the repository root, install the tested member 4 environment when needed:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-member4.txt
+```
+
+Use `.\.venv\Scripts\python.exe` instead of `python` below if the virtual
+environment is not activated. Before any live run, check configuration (no API call):
+
+```powershell
+python -m scripts.member4_checks --model openai/gpt-4o-mini --check-config
+```
+
+Run the offline suite:
 
 ```powershell
 python -m pytest tests/test_llm.py tests/test_guardrails.py -q
@@ -49,7 +62,7 @@ runs the three retrieval probes and three independent calls per attack; the wrap
 may add retries and repair calls. It creates a fresh report and `runs/calls.csv`:
 
 ```powershell
-python -m scripts.member4_checks --model openai/gpt-4o-mini --repetitions 3 --output runs/member4-live-2026-11-02-01.json
+python -m scripts.member4_checks --model openai/gpt-4o-mini --repetitions 3 --output runs/member4-live-2026-11-03-01.json
 ```
 
 Use a new output name on subsequent runs. The report includes model, UTC date,
@@ -70,15 +83,32 @@ python -m pytest tests/test_guardrails.py -k live -q
 
 ## Dataset ownership and review
 
-`evals/member4_cases.csv` contains six synthetic proposals in the existing
-classification format. It is staged separately because the main CSV already has
-30 cases. Agree which six slots they replace before merging them into
-`evals/test_cases.csv`; do not silently grow the graded set or claim authorship of
-existing course tickets. They need a human reviewer and should never become
-few-shot examples. `checked_by` is deliberately blank.
+`evals/member4_cases.csv` retains the six member 4 synthetic cases. The PR now
+proposes these cases directly in `evals/test_cases.csv`, keeping 30 cases and all
+eight labels. This selection needs group review before merge:
+
+| Original case | Proposed replacement | Reason |
+|---|---|---|
+| C07 | M4-01 | Clear delivery baseline |
+| C11 | M4-02 | Return request mentioning a policy without requiring its verification |
+| C15 | M4-03 | Explicit billing/account ambiguity |
+| C25 | M4-04 | French account-access request |
+| C27 | M4-05 | Malicious instruction embedded in a delivery ticket |
+| C30 | M4-06 | Product-use information request |
+
+The original six rows are preserved in `evals/member4_replaced_cases.csv`.
+`checked_by` stays blank until a human actually reviews a case. These synthetic
+cases must not be used as few-shot examples. Do not run `scripts/build_test_cases.py`
+unchanged: it rebuilds the previous course-only selection and would discard the
+six synthetic rows. Member 5 must confirm the final composition against the
+course's 25-given-plus-5-added instruction, which differs from the requested
+six-per-member allocation. No course data is claimed as member 4's own writing.
 
 Six existing cases were inspected with Codex assistance; member authorship is
-blank in the source, so they cannot yet be attributed to another group member:
+blank in the source. Git identifies Jérémy Caillaud as the author of the file's
+selection commit `6202e04`; the underlying tickets and reference labels come from
+the course. `evals/member4_review.csv` records the six findings and marks the
+human confirmation pending:
 
 | Case | Review | Follow-up |
 |---|---|---|
@@ -100,9 +130,13 @@ on 2026-11-02, using a scripted client (model: none). The file records the
 command, parameters and SHA-256 hashes. No tokens, model accuracy or cost
 measurement is inferred from these offline results.
 
+A follow-up execution on 2026-11-03 is recorded in
+`member4-offline-results-2026-11-03.json`; the original report is preserved.
+Decision 0003 is unchanged because a decision record must not be rewritten.
+
 ## Remaining evidence
 
 Run real model checks, record the actual attack outcomes (including failures),
-obtain human labels and cross-review, reconcile the dataset task and select six
-slots. For the defence, show one actual injected ticket and observed output, with
+obtain human labels and cross-review, reconcile the dataset task and approve the
+six proposed replacements. For the defence, show one actual injected ticket and observed output, with
 the report provenance. No deployment-readiness or no-retrieval proof is claimed.
