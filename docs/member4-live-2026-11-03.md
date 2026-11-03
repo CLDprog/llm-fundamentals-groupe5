@@ -80,3 +80,12 @@ all measured call rows. The current runner adopts Jérémy's shared prompt loade
 its extracted system/template text was checked identical to the measured text.
 Previous source versions and frozen report hashes remain in history. No new model
 result is inferred from this integration change. See `member4-integration.md`.
+
+## Follow-up to Driss's requested changes
+
+The remaining additions of commit 174212b were reverted; assisted review notes
+remain in member4-security.md. The common evaluation CSV is unchanged. Candidate
+M4-06 duplicated G26 and was replaced with a broken-lotion-pump product ticket.
+M4-06 was never one of the three live retrieval probes, so no measured result is
+changed or added. The exact candidate file used in both published runs is now
+archived as runs/member4-case-snapshot-2026-11-03.csv, with the original hash.

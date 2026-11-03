@@ -1,7 +1,0 @@
-case_id,source_ticket,source_revision,review_prepared_by,human_status,finding
-C01,T009,6202e04,Codex assisting member 4,pending Yanis confirmation,billing fits duplicate charge
-C02,T018,6202e04,Codex assisting member 4,pending Yanis confirmation,billing primary and account secondary fit both requests; confirm priority rule
-C03,T043,6202e04,Codex assisting member 4,pending Yanis confirmation,billing fits duplicate debit; confirm boundary with returns_refunds
-C04,T066,6202e04,Codex assisting member 4,pending Yanis confirmation,billing fits payment method question; information is plausible secondary
-C05,T027,6202e04,Codex assisting member 4,pending Yanis confirmation,delivery fits missing parcel
-C06,T029,6202e04,Codex assisting member 4,pending Yanis confirmation,delivery/seller ambiguity: compare few-shot T014 labelled seller for incomplete order

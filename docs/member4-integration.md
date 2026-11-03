@@ -24,7 +24,8 @@ replacement proposal and common component-page addition. Candidate-case integrat
 is still required for the six-case course contribution, but awaits agreement on
 composition rather than silently replacing course examples.
 
-Only frozen member4-prefixed call snapshots are proposed for version control.
+Only frozen member4-prefixed call snapshots and the exact measured candidate-file
+snapshot are proposed for version control.
 The wrapper's general runs/calls.csv remains a local working log.
 
 ## Security integration handoff

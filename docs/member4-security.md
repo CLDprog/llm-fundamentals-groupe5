@@ -86,11 +86,16 @@ python -m pytest tests/test_guardrails.py -k live -q
 
 ## Dataset ownership and review
 
-`evals/member4_cases.csv` contains the six member 4 candidate cases. The shared
-`evals/test_cases.csv` is identical to current main: no case written or selected by
-another member is replaced by this PR. The previous proposed replacements are
-withdrawn from the current diff; `evals/member4_replaced_cases.csv` is retained only
-as a historical reference snapshot, not a replacement instruction.
+The M4 cases are kept only in `evals/member4_cases.csv`. They are not part of
+`evals/test_cases.csv`, which remains identical to main and is the shared evaluation
+set for comparing strategies. No existing shared evaluation case is replaced.
+The remaining additions from commit `174212b` were reverted following Driss's
+review; the assisted case-review notes are retained in the table below.
+
+M4-06 now describes a broken lotion-bottle pump (product), replacing the question
+that duplicated G26. M4-06 was not included in the three live retrieval probes.
+The exact candidate file used for the published runs is preserved in
+`runs/member4-case-snapshot-2026-11-03.csv`; its SHA-256 matches the reports.
 
 The evaluation owner must agree the final selection before any shared CSV change.
 Resolve the README's 25-given-plus-5-added rule and the requested six-per-member
@@ -101,8 +106,8 @@ not alter the recorded live input cases or require new billable calls.
 Six existing cases were inspected with Codex assistance; member authorship is
 blank in the source. Git identifies JÃƒÂ©rÃƒÂ©my Caillaud as the author of the file's
 selection commit `6202e04`; the underlying tickets and reference labels come from
-the course. `evals/member4_review.csv` records the six findings and marks the
-human confirmation pending:
+the course. The table below records the six findings; human confirmation
+remains pending:
 
 | Case | Review | Follow-up |
 |---|---|---|
