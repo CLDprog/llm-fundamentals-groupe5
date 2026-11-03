@@ -21,13 +21,28 @@ A prompt-driven classifier fits the bounded task of assigning a ticket to a defi
 
 ## Strategies compared
 
-Compare the performance of zero-shot, few-shot and chain-of-thought strategies on the same 30 test cases. All three prompt files are available on main. The comparison results remain to be documented. The model, date, parameters and test file are still to be recorded.
+The three prompt strategies, each run once on the same 30 test cases through `src/llm.py`.
 
-| Strategy | Error rate | Cost per 1,000 calls | Latency | Prompt file |
-|---|---|---|---|---|
-| Zero-shot | Pending | Pending | Pending | `prompts/route_zero_shot.md` |
-| Few-shot | Pending | Pending | Pending | `prompts/route_few_shot.md` |
-| Chain-of-thought | Pending | Pending | Pending | `prompts/route_cot.md` |
+| Fact | Value |
+|---|---|
+| Model | `openai/gpt-4o-mini`, through OpenRouter |
+| Date | 2026-11-03 (UTC 11:46 to 11:49) |
+| Parameters | temperature 0, max_tokens 600, JSON mode, at most 2 re-prompts |
+| Test file | `evals/test_cases.csv`, 30 cases; labels not yet checked by a second member |
+
+| Strategy | Errors, second label accepted | Errors, main label only | Cost per 1,000 calls | Median latency | Tokens in / out | Prompt file | Results |
+|---|---|---|---|---|---|---|---|
+| Zero-shot | 8 / 30 | 14 / 30 | $0.120 | 1.22 s | 21,556 / 612 | `prompts/route_zero_shot.md` | `runs/zero_shot_30.md` |
+| Few-shot | 7 / 30 | 14 / 30 | $0.171 | 1.17 s | 48,136 / 623 | `prompts/route_few_shot.md` | `runs/few_shot_30.md` |
+| Chain-of-thought | 10 / 30 | 16 / 30 | $0.175 | 1.57 s | 24,976 / 2,499 | `prompts/route_cot.md` | `runs/cot_30.md` |
+
+All 90 answers were valid on the first try: no re-prompt, no give-up. Costs are those reported by OpenRouter.
+
+- **Pareto front:** zero-shot (cheapest) and few-shot (fewest errors, fastest). Chain-of-thought is dominated: more errors, higher cost and slower than both.
+- **What 30 cases cannot tell:** one case is 3.3 points. Few-shot and zero-shot differ by one case, which this set cannot separate; the 0.05 s latency gap is noise too.
+- **Chain-of-thought:** four times the output tokens for no gain. Reasoning helps multi-step problems; here the difficulty is the boundary between labels.
+- **Few-shot cost:** 2.2 times the input tokens of zero-shot for 1.4 times the cost, probably because the examples sit in the system prompt and are cached. To confirm from the cache fields of the usage.
+- **Failures shared by all three strategies:** C11, C18, C24, C26, C28. When every strategy fails the same way, the expected label or the label definitions are the first suspects, not the prompt.
 
 ## Deployment recommendation
 
