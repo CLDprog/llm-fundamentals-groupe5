@@ -21,12 +21,12 @@ A prompt-driven classifier fits the bounded task of assigning a ticket to a defi
 
 ## Strategies compared
 
-Compare zero-shot, few-shot and chain-of-thought on the same 30 test cases. Results, model, date, parameters, test file and prompt paths remain to be produced.
+Compare zero-shot, few-shot and chain-of-thought on the same 30 test cases. The files containing zero-shot and few-shot prompts are available on main; the chain-of-thought prompt file is not yet available there. The comparison results remain to be recorded here. Model, date, parameters and test file for the comparison remain to be recorded.
 
 | Strategy | Error rate | Cost per 1,000 calls | Latency | Prompt file |
 |---|---|---|---|---|
-| Zero-shot | Pending | Pending | Pending | Pending |
-| Few-shot | Pending | Pending | Pending | Pending |
+| Zero-shot | Pending | Pending | Pending | `prompts/route_zero_shot.md` |
+| Few-shot | Pending | Pending | Pending | `prompts/route_few_shot.md` |
 | Chain-of-thought | Pending | Pending | Pending | Pending |
 
 ## Deployment recommendation
