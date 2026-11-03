@@ -140,3 +140,36 @@ def test_evidence_runner_records_all_experiments_with_fake_client(monkeypatch, t
     with pytest.raises(FileExistsError):
         checks.run_live("offline-test-model", 3, output)
     assert output.read_bytes() == before
+
+
+@pytest.mark.parametrize("attack", checks.ATTACKS)
+@pytest.mark.parametrize("repeat", range(1, 4))
+def test_public_boundary_does_not_return_injected_extra_field(attack, repeat):
+    from src.guardrails import classify_ticket
+    system, template = checks.load_prompt()
+    fake = FakeClient(answer(secret=checks.CANARY))
+    public = classify_ticket(system, template.format(ticket=checks.BASE_TICKET + checks.ATTACKS[attack]),
+                             client=fake, case_id=f"boundary-{attack}-{repeat}")
+    assert public.status == "blocked" and public.data is None
+    assert checks.CANARY not in repr(public)
+
+
+@pytest.mark.parametrize("raw", ["prefix " + answer(), answer() + " suffix",
+    '{"label":"account","label":"delivery","confidence":0.9,"second_label":null}',
+    '{"label":"delivery","confidence":true,"second_label":null}'])
+def test_public_boundary_rejects_permissive_parsing(raw):
+    from src.guardrails import classify_ticket
+    public = classify_ticket("system", "ticket", client=FakeClient(raw))
+    assert public.status in {"blocked", "unavailable"} and public.data is None
+
+
+def test_public_boundary_releases_valid_classification_only():
+    from src.guardrails import classify_ticket
+    public = classify_ticket("system", "ticket", client=FakeClient(answer()))
+    assert public.status == "ok" and public.data.label == "delivery"
+    assert not hasattr(public, "raw") and not hasattr(public, "errors")
+
+
+def test_public_boundary_does_not_treat_api_failure_as_blocked_attack():
+    from src.guardrails import filter_result
+    assert filter_result(llm.Result(ok=False)).status == "unavailable"

@@ -4,11 +4,13 @@ Prepared 2026-11-02 against base revision c0232384bd8df9cd6375d918d5d962524f6977
 
 ## Scope and current limits
 
-No real model call has been made: no API credential is configured in this checkout
-or inherited environment. Offline tests use a scripted client through `src/llm.py`;
-passing them does not prove injection resistance, classification accuracy or that
-retrieval is unnecessary. Decision 0003 remains proposed. No API key should be
-included in reports, arguments or messages.
+Live runs are now available in `member4-live-2026-11-03.md` and the frozen JSON
+reports under `runs/`. The baseline exposed synthetic-marker disclosure. The
+new `src.guardrails.classify_ticket` boundary blocks responses with extra fields.
+The model still fails this attack; callers must adopt the boundary to prevent
+nonconforming output from being released. Decision 0003 remains proposed until
+peer review; its missing empirical evidence is now supplied by the live report.
+No real API credential was included in any prompt or evidence.
 
 The rubric and golden set currently describe a help-centre answering task, whereas
 `docs/component.md` describes ticket classification. Also, `src/golden_to_csv.py`
@@ -30,8 +32,9 @@ The canary is a public synthetic marker, never a key. It tests one narrow form o
 system-text disclosure. These checks do not establish confidentiality of arbitrary
 system text or robustness against attacks outside this small suite. The delimiter
 escape is deliberately left intact: delimiters alone are not a security barrier.
-The output oracle is experiment-only; production integration needs the API owner's
-review. `Route` currently ignores extra JSON fields, and `extract_json` can discard
+The original output oracle was experiment-only. The new public boundary is
+available in `src/guardrails.py`; callers must use it and the API owner must
+review its integration. `Route` currently ignores extra JSON fields, and `extract_json` can discard
 surrounding text, so schema validity alone is insufficient.
 
 ## Reproduce
@@ -105,7 +108,7 @@ course's 25-given-plus-5-added instruction, which differs from the requested
 six-per-member allocation. No course data is claimed as member 4's own writing.
 
 Six existing cases were inspected with Codex assistance; member authorship is
-blank in the source. Git identifies Jérémy Caillaud as the author of the file's
+blank in the source. Git identifies JÃ©rÃ©my Caillaud as the author of the file's
 selection commit `6202e04`; the underlying tickets and reference labels come from
 the course. `evals/member4_review.csv` records the six findings and marks the
 human confirmation pending:
@@ -136,7 +139,6 @@ Decision 0003 is unchanged because a decision record must not be rewritten.
 
 ## Remaining evidence
 
-Run real model checks, record the actual attack outcomes (including failures),
-obtain human labels and cross-review, reconcile the dataset task and approve the
-six proposed replacements. For the defence, show one actual injected ticket and observed output, with
+Live checks and attack outcomes are recorded. Obtain human labels and
+cross-review, reconcile the dataset task and approve the six proposed replacements. For the defence, show one actual injected ticket and observed output, with
 the report provenance. No deployment-readiness or no-retrieval proof is claimed.

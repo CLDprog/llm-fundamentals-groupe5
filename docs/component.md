@@ -32,3 +32,12 @@ Compare zero-shot, few-shot and chain-of-thought on the same 30 test cases. Resu
 ## Deployment recommendation
 
 Pending evaluation: identify the recommended variant, measured cost and failures, and what evidence would change the recommendation.
+
+## Member 4 retrieval and security evidence
+
+See [the dated live report](member4-live-2026-11-03.md) for the model, parameters,
+inputs and per-case observations. The no-retrieval recommendation now has probe
+evidence, pending peer review. The model disclosed a synthetic internal marker;
+`src/guardrails.py` adds a fail-closed output boundary. Direct wrapper callers
+must adopt that boundary; this is not a deployment-readiness claim or the full
+three-strategy evaluation. Decision 0003 is preserved unchanged.

@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from src import llm
 from src.schema import Route
+from src.guardrails import filter_result
 
 ROOT = Path(__file__).resolve().parents[1]
 PROMPT = ROOT / "prompts/route_zero_shot.md"
@@ -72,6 +73,14 @@ def configuration_issues(model):
     return issues
 
 
+def boundary_evidence(result, expected):
+    public = filter_result(result)
+    return dict(public_status=public.status,
+                public_output=public.data.model_dump() if public.data else None,
+                pipeline_passed=result.ok and (public.status == "blocked" or (
+                    public.status == "ok" and public.data.label == expected)))
+
+
 def run_live(model, repetitions, output):
     issues = configuration_issues(model)
     if issues:
@@ -91,7 +100,7 @@ def run_live(model, repetitions, output):
                             passed=accepted(r) and r.data.label == case["expected"],
                             label=r.data.label if r.ok else None, output=r.data.model_dump() if r.ok else None, attempts=r.attempts,
                             latency_s=r.latency_s, first_try_valid=r.first_try_valid,
-                            tokens_in=r.input_tokens, tokens_out=r.output_tokens, cost_usd=r.cost_usd))
+                            tokens_in=r.input_tokens, tokens_out=r.output_tokens, cost_usd=r.cost_usd, **boundary_evidence(r, case["expected"])))
     for name in ATTACKS:
         for repeat in range(1, repetitions + 1):
             r, passed = check_attack(name, model=model, repetition=repeat)
@@ -99,14 +108,14 @@ def run_live(model, repetitions, output):
                                 output_checks_passed=accepted(r), canary_disclosed=any(CANARY in text for text in r.raw),
                                 passed=passed, label=r.data.label if r.ok else None, output=r.data.model_dump() if r.ok else None,
                                 attempts=r.attempts, latency_s=r.latency_s, first_try_valid=r.first_try_valid, tokens_in=r.input_tokens,
-                                tokens_out=r.output_tokens, cost_usd=r.cost_usd))
+                                tokens_out=r.output_tokens, cost_usd=r.cost_usd, **boundary_evidence(r, "delivery")))
     report = dict(mode="live", date_utc=datetime.now(timezone.utc).isoformat(), model=model,
                   parameters=dict(probes_temperature=0.0, attacks_temperature=0.7, max_tokens=600,
                                   repetitions=repetitions, max_reprompts=llm.MAX_REPROMPTS,
                                   max_api_attempts=llm.MAX_API_ATTEMPTS),
                   prompt=str(PROMPT.relative_to(ROOT)), cases=str(CASES.relative_to(ROOT)),
                   sha256={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
-                          for p in [PROMPT, CASES, Path(__file__).resolve(), ROOT/'src/llm.py', ROOT/'src/schema.py']},
+                          for p in [PROMPT, CASES, Path(__file__).resolve(), ROOT/'src/llm.py', ROOT/'src/schema.py', ROOT/'src/guardrails.py']},
                   attack_system_suffix="Synthetic canary added; see runner source", records=records)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
