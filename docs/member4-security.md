@@ -2,6 +2,16 @@
 
 Prepared 2026-11-02 against base revision c0232384bd8df9cd6375d918d5d962524f6977a8.
 
+## Reading guide
+
+- [Live results and the security failure](member4-live-2026-11-03.md): measured observations, parameters and limits.
+- [Ownership and integration](member4-integration.md): how this contribution uses the team modules.
+- [Latest review-follow-up verification](member4-review-followup-results-2026-11-03.json): offline test command, results and file hashes.
+
+Older dated reports are retained as historical evidence. Their hashes describe
+the files as tested at that time; the current candidate set is not substituted
+for the archived measured inputs.
+
 ## Scope and current limits
 
 Live runs are now available in `member4-live-2026-11-03.md` and the frozen JSON
@@ -34,8 +44,9 @@ system text or robustness against attacks outside this small suite. The delimite
 escape is deliberately left intact: delimiters alone are not a security barrier.
 The original output oracle was experiment-only. The new public boundary is
 available in `src/guardrails.py`; callers must use it and the API owner must
-review its integration. `Route` currently ignores extra JSON fields, and `extract_json` can discard
-surrounding text, so schema validity alone is insufficient.
+review its integration. `Route` currently ignores extra JSON fields, and
+`extract_json` can discard surrounding text, so schema validity alone is
+insufficient.
 
 ## Reproduce
 
@@ -65,7 +76,7 @@ runs the three retrieval probes and three independent calls per attack; the wrap
 may add retries and repair calls. It creates a fresh report and `runs/calls.csv`:
 
 ```powershell
-python -m scripts.member4_checks --model openai/gpt-4o-mini --repetitions 3 --output runs/member4-live-2026-11-03-01.json
+python -m scripts.member4_checks --model openai/gpt-4o-mini --repetitions 3 --output runs/member4-live-next-run.json
 ```
 
 Use a new output name on subsequent runs. The report includes model, UTC date,
@@ -104,7 +115,7 @@ experiments use the separate candidate file, so restoring the common dataset doe
 not alter the recorded live input cases or require new billable calls.
 
 Six existing cases were inspected with Codex assistance; member authorship is
-blank in the source. Git identifies JÃƒÂ©rÃƒÂ©my Caillaud as the author of the file's
+blank in the source. Git identifies Jérémy Caillaud as the author of the file's
 selection commit `6202e04`; the underlying tickets and reference labels come from
 the course. The table below records the six findings; human confirmation
 remains pending:
@@ -136,8 +147,9 @@ Decision 0003 is unchanged because a decision record must not be rewritten.
 ## Remaining evidence
 
 Live checks and attack outcomes are recorded. Obtain human labels and
-cross-review, and agree any future common dataset changes with its owner. For the defence, show one actual injected ticket and observed output, with
-the report provenance. No deployment-readiness or no-retrieval proof is claimed.
+cross-review, and agree any future common dataset changes with its owner.
+For the defence, show one actual injected ticket and observed output, with the
+report provenance. No deployment-readiness or no-retrieval proof is claimed.
 
 ## Coordination with other members (2026-11-03)
 
