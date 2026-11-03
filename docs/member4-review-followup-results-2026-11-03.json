@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-03",
+  "mode": "offline review follow-up; no API calls",
+  "model": null,
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest --junitxml=../member4-review-followup-2026-11-03.xml",
+  "test_files": [
+    "tests/test_guardrails.py",
+    "tests/test_llm.py"
+  ],
+  "case_file": "evals/member4_cases.csv",
+  "parameters": {
+    "scripted_clients": true,
+    "attack_repetitions": 3,
+    "temperature_argument": 0.7,
+    "max_tokens_argument": 600
+  },
+  "result": {
+    "passed": 65,
+    "skipped_optional_live_tests": 15
+  },
+  "sha256": {
+    "docs/member4-security.md": "bb6c4f55febbbefb0078cc9f29bee34b08eecc2d7160c3ade1c15f104de68366",
+    "docs/member4-integration.md": "4bb8d0a5fd86a37c6bacd3adb4b59753979465632a4e18faabf3ba48e92e1caa",
+    "docs/member4-live-2026-11-03.md": "43f201f8ee362f6b01c2f588070f1a64e9bacf3b4af185f40400fc35dc35bd21",
+    "evals/member4_cases.csv": "062f1f6398e0ecc2f7e1adbdc3fe0d9f63587cda5f7013e4538e33b95870094d",
+    "runs/member4-case-snapshot-2026-11-03.csv": "3601fc4237dbe5b4db431c8d9d725d3927fc28f545381d8bf4f3437093b2c039",
+    "tests/test_guardrails.py": "d3ddb963a0d1daeb5e4cfd28b2b093f9d87492d1df2bcf40a048ad5b830e5be2",
+    "tests/test_llm.py": "14a2a0e2c7f810607101fa0589af101a9012681b600ee756dba863178f067a0d"
+  },
+  "review_resolution": "Apply remaining revert of 174212b after previous shared CSV restoration; keep M4 candidates separate; replace duplicate M4-06; clarify docs. Human review still required."
+}

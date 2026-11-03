@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-03",
+  "mode": "offline integration check; no new API calls",
+  "model": null,
+  "integrated_main_revision": "5dd67a4",
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_llm.py tests/test_guardrails.py -q --junitxml=../member4-integration-checks-2026-11-03.xml",
+  "test_files": [
+    "tests/test_llm.py",
+    "tests/test_guardrails.py"
+  ],
+  "case_file": "evals/member4_cases.csv",
+  "parameters": {
+    "scripted_clients": true,
+    "attack_repetitions": 3,
+    "attack_temperature_argument": 0.7,
+    "max_tokens_argument": 600
+  },
+  "result": {
+    "passed": 65,
+    "skipped_optional_live_tests": 15
+  },
+  "compatibility": {
+    "same_system_and_template_text": true,
+    "same_rendered_user_messages_for_all_existing_member4_cases_and_attacks": true
+  },
+  "sha256": {
+    "scripts/member4_checks.py": "9358706ef8ac260da608797a6c2640cff56618fe14968429c3638f3f90d99391",
+    "tests/test_guardrails.py": "d3ddb963a0d1daeb5e4cfd28b2b093f9d87492d1df2bcf40a048ad5b830e5be2",
+    "src/guardrails.py": "0404436b551940cc6a1f4bc54f2cb24781a003a14a0b3020c3ca4903652d8d24",
+    "src/prompts.py": "cecfe7ca81de0d046e894726638ebaac89e6e8fa4da18c38304a9b5fa762d179",
+    "src/llm.py": "691028da916a8593497312b6b9c088c934e9861fb48de65f5ac76685a219810a",
+    "src/schema.py": "fe0965273ff69ea62089bf4143cf4801716a4f919292bce881c016d5b4a3ae7b",
+    "evals/member4_cases.csv": "3601fc4237dbe5b4db431c8d9d725d3927fc28f545381d8bf4f3437093b2c039",
+    "evals/test_cases.csv": "f74d12489dceed3310b9a6eec100caf629a03d1902afc96faa8825e665997284",
+    "docs/component.md": "e62f61a4ddff359a021686c5a13d81e0f684a5e978e0320d9de3d3836d6bde70"
+  }
+}
