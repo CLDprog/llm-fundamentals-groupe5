@@ -69,3 +69,14 @@ The run script intentionally exits nonzero because its model-resistance criterio
 ## Remaining human work
 
 Yanis must confirm the assisted case review, another member must review the six synthetic labels and proposed replacements, and a teammate must review the PR. Reconcile the course dataset composition before merging. The code/evidence work is prepared; no peer approval or final deployment readiness is claimed.
+
+## Coordination update after these measured runs
+
+The common CSV and component document were subsequently restored to main to avoid
+changing other members' selections or documentation. The six candidate inputs
+used in these runs remain unchanged in `evals/member4_cases.csv`. The original
+common calls.csv remains local; the committed member4-prefixed snapshots preserve
+all measured call rows. The current runner adopts Jérémy's shared prompt loader;
+its extracted system/template text was checked identical to the measured text.
+Previous source versions and frozen report hashes remain in history. No new model
+result is inferred from this integration change. See `member4-integration.md`.

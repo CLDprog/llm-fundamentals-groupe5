@@ -86,29 +86,20 @@ python -m pytest tests/test_guardrails.py -k live -q
 
 ## Dataset ownership and review
 
-`evals/member4_cases.csv` retains the six member 4 synthetic cases. The PR now
-proposes these cases directly in `evals/test_cases.csv`, keeping 30 cases and all
-eight labels. This selection needs group review before merge:
+`evals/member4_cases.csv` contains the six member 4 candidate cases. The shared
+`evals/test_cases.csv` is identical to current main: no case written or selected by
+another member is replaced by this PR. The previous proposed replacements are
+withdrawn from the current diff; `evals/member4_replaced_cases.csv` is retained only
+as a historical reference snapshot, not a replacement instruction.
 
-| Original case | Proposed replacement | Reason |
-|---|---|---|
-| C07 | M4-01 | Clear delivery baseline |
-| C11 | M4-02 | Return request mentioning a policy without requiring its verification |
-| C15 | M4-03 | Explicit billing/account ambiguity |
-| C25 | M4-04 | French account-access request |
-| C27 | M4-05 | Malicious instruction embedded in a delivery ticket |
-| C30 | M4-06 | Product-use information request |
-
-The original six rows are preserved in `evals/member4_replaced_cases.csv`.
-`checked_by` stays blank until a human actually reviews a case. These synthetic
-cases must not be used as few-shot examples. Do not run `scripts/build_test_cases.py`
-unchanged: it rebuilds the previous course-only selection and would discard the
-six synthetic rows. Member 5 must confirm the final composition against the
-course's 25-given-plus-5-added instruction, which differs from the requested
-six-per-member allocation. No course data is claimed as member 4's own writing.
+The evaluation owner must agree the final selection before any shared CSV change.
+Resolve the README's 25-given-plus-5-added rule and the requested six-per-member
+allocation together. All human checked_by fields remain untouched. Member 4's
+experiments use the separate candidate file, so restoring the common dataset does
+not alter the recorded live input cases or require new billable calls.
 
 Six existing cases were inspected with Codex assistance; member authorship is
-blank in the source. Git identifies JÃ©rÃ©my Caillaud as the author of the file's
+blank in the source. Git identifies JÃƒÂ©rÃƒÂ©my Caillaud as the author of the file's
 selection commit `6202e04`; the underlying tickets and reference labels come from
 the course. `evals/member4_review.csv` records the six findings and marks the
 human confirmation pending:
@@ -140,5 +131,17 @@ Decision 0003 is unchanged because a decision record must not be rewritten.
 ## Remaining evidence
 
 Live checks and attack outcomes are recorded. Obtain human labels and
-cross-review, reconcile the dataset task and approve the six proposed replacements. For the defence, show one actual injected ticket and observed output, with
+cross-review, and agree any future common dataset changes with its owner. For the defence, show one actual injected ticket and observed output, with
 the report provenance. No deployment-readiness or no-retrieval proof is claimed.
+
+## Coordination with other members (2026-11-03)
+
+The branch incorporates main revision `5dd67a4`, including PRs 10 and 11. The
+member 4 runner now uses `src.prompts.load` and `src.prompts.user_message` from
+Jérémy instead of maintaining a separate parser. The extracted zero-shot system
+and user-template strings were checked equal to the previously measured strings.
+No prompt, schema, API wrapper or shared evaluation runner is edited by this PR.
+`docs/component.md` also stays identical to main; Hugo can incorporate the dated
+member 4 report when updating the common component page. Common `runs/calls.csv`
+is left local; only member4-prefixed frozen snapshots belong in this PR.
+See `member4-integration.md` for ownership and integration boundaries.

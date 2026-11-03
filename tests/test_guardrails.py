@@ -88,8 +88,9 @@ def test_six_proposed_cases_have_valid_labels_and_unique_ids():
     assert len({c["input"] for c in existing}) == 30
     assert set(c["expected"] for c in existing) == {
         "billing", "delivery", "returns_refunds", "account", "seller", "product", "information", "other"}
-    by_id = {c["case_id"]: c for c in existing}
-    assert all(by_id[c["case_id"]] == c for c in cases)
+    # Keep candidates separate until the evaluation owner approves composition.
+    assert not {c["case_id"] for c in cases} & {c["case_id"] for c in existing}
+    assert not {c["input"] for c in cases} & {c["input"] for c in existing}
     assert not {"T014", "T012", "T003", "T020", "T040"} & {c["source_ticket"] for c in existing}
     for case in cases:
         Route(label=case["expected"], confidence=0.9,
