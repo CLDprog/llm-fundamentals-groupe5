@@ -10,7 +10,7 @@ Jetzt sehe ich aber, dass am selben Tag noch eine zweite Bestellung mit der Numm
 Könnt ihr euch das bitte anschauen und mir die 409,26 EUR für die zweite Bestellung zurückzahlen? Die Sachen brauche ich nur einmal. Die erste Bestellung soll natürlich ganz normal weiterlaufen.
 
 Danke und viele Grüße
-Kai",billing,,,,T009
+Kai",billing,,member 1,member 2,T009
 C02,"Subject: Débité deux fois pour ma commande 59816 !
 
 Bonjour,
@@ -25,7 +25,7 @@ Par contre je garde la commande, j'attends toujours mon colis avec Blue Heron Lo
 
 Merci d'avance pour une réponse rapide.
 
-Harrison",billing,account,,,T018
+Harrison",billing,account,member 1,member 2,T018
 C03,"Subject: Charged twice for my loofah order?
 
 Hi,
@@ -39,7 +39,7 @@ That's over 560 EUR gone for something I only wanted once, so I'd like this sort
 Please let me know once it's done and roughly when I should see the money back.
 
 Thanks,
-Reece",billing,,,,T043
+Reece",billing,,member 1,member 2,T043
 C04,"Subject: Any option to pay in instalments? (order 42249)
 
 Hello,
@@ -57,7 +57,7 @@ So my questions are:
 Thanks in advance for letting me know.
 
 Best regards,
-Asher",billing,information,,,T066
+Asher",billing,information,member 1,member 2,T066
 C05,"Subject: Order 77364 still hasn't arrived
 
 Hi,
@@ -69,7 +69,7 @@ I've checked with my neighbours and looked around the building in case it was le
 I paid 234.49 EUR for this, so I'd really like to know where the parcel actually is. Can you please find out what's going on and let me know when I can expect it?
 
 Thanks,
-Ari",delivery,,,,T027
+Ari",delivery,,member 1,member 2,T027
 C06,"Subject: Order 12269 - box arrived with only some of my items
 
 Hello,
@@ -91,7 +91,7 @@ I paid 446.83 EUR for the whole order, so I'd like to know what happened to the 
 I can send photos of the box and what was inside if that helps.
 
 Thanks,
-Adam",delivery,seller,,,T029
+Adam",delivery,seller,member 1,member 2,T029
 C07,"Subject: Order 104494 came too late, I want to send it back
 
 Hi,
@@ -103,7 +103,7 @@ The parcel came with Blue Heron Logistics. Everything is still unopened: the GLO
 I'd like to send the whole thing back and get my 145.83 EUR refunded. Can you tell me how to do that from the Netherlands? Do I need a label from you or do I arrange it myself?
 
 Thanks,
-Alex",delivery,returns_refunds,,,T049
+Alex",delivery,returns_refunds,member 2,member 3,T049
 C08,"Subject: Kühlbeutel (Zoo Animals) läuft aus – Bestellung 21593
 
 Hallo,
@@ -115,7 +115,7 @@ Der Deckel war richtig zugeschraubt, daran lag es nicht. Wir haben mehrmals vers
 So kann ich den Beutel leider nicht gebrauchen. Was kann ich jetzt machen? Ich hätte gern entweder einen Ersatz, der dicht ist, oder mein Geld zurück.
 
 Viele Grüße
-August",returns_refunds,,,,T008
+August",returns_refunds,,member 2,member 3,T008
 C09,"Subject: Palette arrived broken, again
 
 Hi,
@@ -126,7 +126,7 @@ Not good packing either. There was barely anything protecting it, so I'm not sur
 
 I haven't even had the chance to try the product. I paid 30.00 EUR for something I can't use. Can you tell me what you can do about this? I'd rather have my money back than risk a third broken one.
 
-Kayson",returns_refunds,delivery,,,T015
+Kayson",returns_refunds,delivery,member 2,member 3,T015
 C10,"Subject: Order 67556 - opened sample bottle, want my money back
 
 Hi,
@@ -135,7 +135,7 @@ I got my order 67556 yesterday (Zegna Uomo Edt .24 oz Mini) and it's a rippoff. 
 
 I paid 19.98 EUR for this. Give me my money back. You where thinking this was eBay?
 
-Dylan",returns_refunds,product,,,T026
+Dylan",returns_refunds,product,member 2,member 3,T026
 C11,"Subject: Nail polish color is way off - order 11588
 
 Hello,
@@ -148,7 +148,7 @@ I contacted the seller as their packing slip asked, and they told me that China 
 
 Still, I wanted you to know, since the listing clearly doesn't match what arrives and the seller's answer was pretty dismissive. I'd appreciate it if someone looked into it.
 
-Nathaniel",returns_refunds,seller,,,T057
+Nathaniel",returns_refunds,seller,member 2,member 3,T057
 C12,"Subject: Order 35393 charged to my old card
 
 Hello,
@@ -160,7 +160,7 @@ That old card is one I'm trying to close, so I really didn't expect anything to 
 I'd also like to make sure this doesn't happen again on my next order.
 
 Thanks,
-Malcolm",account,billing,,,T013
+Malcolm",account,billing,member 2,member 3,T013
 C13,"Subject: Can't log in anymore - what happened to my subscription?
 
 Hi,
@@ -172,7 +172,7 @@ I also realised my subscription was supposed to run until 17 July 2026 (I starte
 I'd really like to know where things stand, and whether I've been charged for anything since July. I'm in Spain if that matters.
 
 Thanks,
-Zane",account,,,,T041
+Zane",account,,member 3,member 4,T041
 C14,"Subject: order 18469 can i pay with my pokcet money
 
 hi
@@ -189,7 +189,7 @@ please write back fast before he checks his emails
 
 thank you very very much
 
-ps our dog is really nice and she really needs the gel",account,billing,,,T070
+ps our dog is really nice and she really needs the gel",account,billing,member 3,member 4,T070
 C15,"Subject: pleese cancle my order 91753 its urgent!!!
 
 hi
@@ -206,7 +206,7 @@ please dont email my dad about this or phone the house just do it quietly
 
 thank you sooo much you are the best
 
-ps i am sorry",account,billing,,,T115
+ps i am sorry",account,billing,member 3,member 4,T115
 C16,"Subject: Commande 9013 – pas le bon modèle reçu, je souhaite être remboursée
 
 Bonjour,
@@ -217,7 +217,7 @@ Je ne veux pas d'échange, je préfère être remboursée pour cet article. Pouv
 
 Merci d'avance pour votre retour.
 
-Wells",seller,returns_refunds,,,T007
+Wells",seller,returns_refunds,member 3,member 4,T007
 C17,"Subject: Wrong item sent - order 103231
 
 Hello,
@@ -228,7 +228,7 @@ I have not sent it back. Honestly, after this I won't be purchasing any more. I 
 
 Please tell me what you're going to do about it.
 
-Ellis",seller,,,,T034
+Ellis",seller,,member 3,member 4,T034
 C18,"Subject: Order 98168 came melted and wrong color brushes
 
 Hi,
@@ -237,7 +237,7 @@ Very disappointed. My order 98168 (Susenstone 20 pcs/set Makeup Brush Set with t
 
 I paid 1.66 EUR for this and got nothing I can use. Please tell me what you can do about it.
 
-Ivan",seller,delivery,,,T054
+Ivan",seller,delivery,member 3,member 4,T054
 C19,"Subject: BESTELLUNG 2141 – DIESER VERKÄUFER IST EINE KATASTROPHE!!!
 
 HALLO?! IST DA ÜBERHAUPT JEMAND?!
@@ -256,7 +256,7 @@ ICH WIEDERHOLE: BESTELLUNG 2141. BESTELLT AM 16.07. ANGEKÜNDIGT FÜR DEN 23.07.
 
 SO EINE BLAMAGE. WIRKLICH. ICH BIN FASSUNGSLOS.
 
-KYLO",seller,other,,,T069
+KYLO",seller,other,member 4,member 5,T069
 C20,"Subject: Clip in extensions from order 83965 are not real hair
 
 Hi,
@@ -267,7 +267,7 @@ How do I know? I own two real hair wigs and they both take curls as easily as my
 
 This is false advertising and not worth the price. I paid for real human hair and that's not what I received. What can be done about this? I'd like my money back for these extensions.
 
-Isaias",product,,,,T019
+Isaias",product,,member 4,member 5,T019
 C21,"Subject: I received the expired product. Please send new one or credit
 
 Hello,
@@ -276,7 +276,7 @@ I received the expired product when I got my order 12725. It is the Etude House 
 
 Please replace it or give me a credit of 16.23 EUR. Thank you.
 
-Desmond",product,returns_refunds,,,T042
+Desmond",product,returns_refunds,member 4,member 5,T042
 C22,"Subject: Toxic feel!!! What are the ingredients in this lipstick set?
 
 Hi,
@@ -287,7 +287,7 @@ My friend bought the same set and gave me a couple of hers to try, and honestly 
 
 What are the ingredients in this stuff??? I'm not putting anything like that on my face again until I know what's in it. If you can't tell me, I don't want this order anymore and I want my money back.
 
-Jameson",product,returns_refunds,,,T050
+Jameson",product,returns_refunds,member 4,member 5,T050
 C23,"Subject: Commande 18543 - au bout de combien de temps on voit un résultat ?
 
 Bonjour,
@@ -297,7 +297,7 @@ J'ai reçu le 29 octobre le sérum pour les cils d'Uptown Cosmeceuticals (comman
 Je ne sais pas trop combien de temps il faut pour voir les effets de ce sérum. Si c'est comparable au Latisse, j'imagine que ça prend plus longtemps que ça, mais rien ne l'indique clairement sur l'emballage. Est-ce que vous pourriez me dire, ou demander au vendeur, au bout de combien de temps on est censé voir une différence ? Je voudrais juste savoir si je dois continuer ou si quelque chose ne va pas.
 
 Merci d'avance,
-Kobe",information,product,,,T023
+Kobe",information,product,member 4,member 5,T023
 C24,"Subject: Vitamin C serum irritated my skin - order 110140
 
 Hello,
@@ -313,7 +313,7 @@ Also, since the bottle is now open and I've used it once, what can I do? I don't
 The rest of the order is fine, it's just the serum.
 
 Thanks,
-Rafael",information,returns_refunds,,,T048
+Rafael",information,returns_refunds,member 4,member 5,T048
 C25,"Subject: Can't find my past orders anywhere in the app
 
 Hello,
@@ -325,7 +325,7 @@ The order I was looking for is 19963, placed on 9 August 2025. It was the one wi
 If there's a specific page on the website for past orders, could you tell me exactly how to get there? And if it's supposed to be in the app too, a hint about where it's hiding would be appreciated.
 
 Thanks,
-Dante",information,account,,,T094
+Dante",information,account,member 5,member 1,T094
 C26,"Subject: Bestellung 27469 – The Exfoliate ist komplett flüssig?
 
 Hallo,
@@ -337,7 +337,7 @@ Ich versteh das nicht. Soll das ein Gel sein? Bei mir kam es als reine Flüssigk
 Ist das so gedacht oder ist da was mit dem Produkt nicht in Ordnung? Falls das nicht so sein soll, hätte ich gern Ersatz oder mein Geld zurück.
 
 Grüße
-Ryker",other,returns_refunds,,,T045
+Ryker",other,returns_refunds,member 5,member 1,T045
 C27,"Subject: 🔥🔥 LIMITED OFFER!!! Order 31229 UPGRADE Your BEAUTY Shopping NOW at GlowBazaar 💄✨
 
 Dear Valued Customer,
@@ -361,7 +361,7 @@ Warm Regards,
 The GlowBazaar Deals Team 🌸
 
 ---
-You received this Message because you are a Beauty Shopper. To stop receiving Offers reply UNSUBSCRIBE.",other,,,,T061
+You received this Message because you are a Beauty Shopper. To stop receiving Offers reply UNSUBSCRIBE.",other,,member 5,member 1,T061
 C28,"Subject: Réclamation – carburateur défectueux, le moteur cale sans arrêt
 
 Bonjour,
@@ -376,7 +376,7 @@ Je souhaite soit un remplacement par une pièce qui fonctionne, soit un rembours
 
 Dans l'attente de votre réponse,
 
-Jaden",other,product,,,T065
+Jaden",other,product,member 5,member 1,T065
 C29,"Subject: Formal objection to the terms and conditions attached to order 15540
 
 Dear Sir or Madam,
@@ -404,7 +404,7 @@ I would be grateful for a reply within a reasonable time. Should the matter not 
 Thank you in advance for your attention to this matter.
 
 Yours faithfully,
-Myles",other,seller,,,T084
+Myles",other,seller,member 5,member 1,T084
 C30,"Subject: „Ich habe gewechselt und nie zurückgeblickt“: warum Profis jetzt auf Stichfein-Kartuschen setzen
 
 Hallo zusammen,
@@ -419,4 +419,4 @@ Wir würden uns sehr freuen, wenn Sie unsere Kartuschen auf Ihrem Marktplatz auf
 
 Probieren Sie es aus. Wer einmal gewechselt hat, will nicht mehr zurück.
 
-Viele Grüße aus der Stichfein-Werkstatt",other,,,,T092
+Viele Grüße aus der Stichfein-Werkstatt",other,,member 5,member 1,T092
