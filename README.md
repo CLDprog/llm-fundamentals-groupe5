@@ -1,8 +1,8 @@
 # Albert's Marketplace LLM component: group repo
 
-**Chosen component: support-ticket classifier**, to help support staff triage requests. The implementation and measured results are forthcoming; see `docs/component.md` and decision record 0001.
+**Chosen component: support-ticket classifier**, to help support staff triage requests. The repository includes an implementation and measured results; see [the component description](docs/component.md), decision record 0001 and [the evaluation report](docs/evaluation.md).
 
-The completed project will include reproducible code, a comparison of prompting strategies on 30 test cases (25 given and 5 added by our group),
+The repository contains a comparison of prompting strategies on 30 test cases selected from the course’s 120 labelled tickets,
 an evaluation report, prompt-injection guardrails and a cost per 1,000 calls.
 
 ## Team
@@ -19,7 +19,7 @@ The course instructions specify groups of three or four. Our group has five; an 
 
 ## Installation and use
 
-Installation and commands for running one input, evaluation and tests will be documented when the corresponding code and dependencies exist and have been verified.
+The implementation and evaluation scripts are available in `src/`. A complete dependency list and installation, single-input, evaluation and test commands still need to be verified in a fresh environment. See [the evaluation report](docs/evaluation.md) for the recorded evaluation procedure.
 
 
 
