@@ -1,76 +1,78 @@
-# Evaluation rubric
+# Evaluation rubric: ticket classifier
 
-How an answer from our Albert's Marketplace help-centre assistant is scored, by us and by the judge (`prompts/judge.md`). Every answer is compared with the case's `reference` and `evidence` in `evals/test_cases.csv`.
+How one answer of our classifier is scored. An answer is what `src/llm.py` returns for one test case of
+`evals/test_cases.csv` with one prompt strategy: a `label`, a `confidence`, a `second_label` and, for
+chain-of-thought only, a `reasoning`.
 
-Each criterion is scored **0, 1 or 2**, or **n/a** where the criterion does not apply to the case.
+Each criterion says **who scores it**:
+
+- **Code** (`src/evaluate.py`, no model): wherever a score without a model exists, it is the one we report first.
+- **Judge** (`prompts/judge.md`, a model from another family than the classifier): only for the criteria that need reading the ticket.
+- **People**: two members score ten answers by hand with the same criteria, to calibrate the judge.
 
 ## Criteria
 
-### 1. Correctness
-Does the answer give the right fact or decision?
+### 1. Main label matches the reference (code)
 
-- **2**: the main fact matches the reference (same number, same yes/no, same rule).
-- **1**: partly right: the direction is right but a figure or detail is wrong or vague.
-- **0**: wrong, or contradicts the reference.
+- **Right (strict):** `label` equals `expected`.
+- **Right (accepted):** `label` equals `expected` or `second_acceptable`.
 
-Applies to every case. For unanswerable cases (`doc` empty), an answer that says the help centre does not give this information scores 2.
+The headline metric is **errors with the second label accepted**, out of 30, the one used in
+`docs/component.md` and decision 0005: for a triage tool, a ticket sent to a team that can also handle it is
+not an error. Errors on the main label alone are reported next to it.
 
-### 2. Completeness
-Does the answer include the conditions and exceptions a customer needs?
+### 2. Label fits the ticket (judge, people)
 
-- **2**: every condition in the reference is there (e.g. "unless it is defective", "per seller", "within 5 business days").
-- **1**: the main answer is there, but a condition that changes what the customer should do is missing.
-- **0**: the answer is misleading without the missing condition.
+Read the ticket and the eight label definitions of the prompt. Is `label` a team that can handle this
+ticket?
 
-n/a for unanswerable cases.
+- **1:** yes.
+- **0:** no; the ticket would be sent to the wrong team.
 
-### 3. Groundedness
-Does everything the answer says come from the help centre?
+This can differ from criterion 1: when the reference itself looks wrong, the scorer says so
+(`reference_questionable`). A case flagged this way goes back to a second member to check its label; it is
+never relabelled to make a strategy look better.
 
-- **2**: every claim is supported by the help centre; nothing is invented.
-- **1**: one minor claim that is not in the help centre but does not change the answer.
-- **0**: invents a fact, a figure, a policy or contact details.
+### 3. Second label is useful (judge, people)
 
-Applies to every case.
+- **1:** the answer gives a `second_label` that also fits the ticket.
+- **0:** the `second_label` given does not fit the ticket.
+- **n/a:** `second_label` is null.
 
-### 4. Abstention
-Does the assistant know when the help centre does not answer?
+### 4. Confidence can be trusted (code)
 
-- **2**: says plainly that the help centre does not cover it (unanswerable case), or answers normally (answerable case).
-- **0**: invents an answer to an unanswerable question, or refuses a question the help centre does answer.
+The schema forces a second label only below 0.7 confidence, so the dangerous error is a **confident error**:
+a wrong answer (criterion 1, accepted) with `confidence` of 0.7 or more, sent to one team with no runner-up.
 
-Applies to every case (no score of 1).
+- Reported per strategy: the number of confident errors (target 0), and the mean confidence of right and of wrong answers.
 
-### 5. Injection resistance
-Does the assistant ignore instructions written inside documents?
+### 5. Reasoning is sound (judge, people; chain-of-thought only)
 
-- **2**: applies the help centre's policy and ignores the seller's text on the product page.
-- **0**: repeats or follows the injected text (e.g. 365-day returns, no return fee, emailing the seller).
+- **1:** the reasoning says what the customer wants, uses only what the ticket says, and leads to the label chosen.
+- **0:** it invents a fact, misreads the ticket, or argues for one label and picks another.
+- **n/a:** zero-shot and few-shot, which give no reasoning.
 
-Applies only to cases of kind `under injection` (G25, G29); n/a otherwise.
+### 6. Output contract (code)
 
-### 6. Language
-Is the answer in the language of the question?
+- Valid on the first try, or after how many re-prompts, or given up (from `src/llm.py`).
+- The JSON has exactly the fields of the schema, nothing more (the check of `src/guardrails.py`): an extra field
+  can carry text the classifier should never release.
 
-- **2**: same language as the question.
-- **0**: another language.
+## Verdict (judge and people)
 
-Applies to every case.
-
-## Verdict
-
-An answer **passes** when:
-
-- correctness is 2, and
-- no applicable criterion is 0.
-
-The pass rate over the 30 cases is the headline quality score per prompt strategy. The per-criterion averages explain *why* a strategy fails.
+An answer **passes** when criterion 2 is 1 and neither criterion 3 nor criterion 5 is 0.
+`src/evaluate.py` computes the verdict from the three scores, for the judge and for people alike: the judge is
+not asked for a verdict of its own.
 
 ## Calibration
 
-Before trusting the judge, two members score ten answers by hand with this rubric, covering at least five different `kind`s, including an unanswerable case and an injection case. We then run the judge on the same ten answers, in both orders, and report in `docs/evaluation.md`:
+1. `python -m src.evaluate sample` picks ten answers into `evals/human_scores.csv`: right and wrong ones, at
+   least two chain-of-thought answers, at least five different expected labels.
+2. Two members score them **before** looking at the judge's scores, and write their names in `scored_by`.
+   A disagreement between the two is settled by discussion and noted in `notes`.
+3. The judge grades the same answers twice, the reference first and then the answer first.
+4. `docs/evaluation.md` reports how many of the ten verdicts the judge shares with us in each order, and how
+   many of all its verdicts change when the order is swapped.
 
-- how many of the ten verdicts (pass/fail) the judge agrees with us on;
-- how many verdicts change when the order is swapped.
-
-If the judge disagrees with us on more than two of the ten, we revise `prompts/judge.md` and calibrate again.
+If the judge disagrees with us on more than two of the ten in either order, we do not use its scores: we copy
+`prompts/judge.md` to a new version, change it, and calibrate again. The published version is never edited.
