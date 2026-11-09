@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-03",
+  "mode": "offline scripted clients",
+  "model": null,
+  "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_llm.py tests/test_guardrails.py -q --junitxml=../member4-boundary-checks-2026-11-03.xml",
+  "result": {
+    "passed": 65,
+    "skipped_optional_live_pytest": 15
+  },
+  "test_files": [
+    "tests/test_llm.py",
+    "tests/test_guardrails.py"
+  ],
+  "case_file": "evals/member4_cases.csv",
+  "parameters": {
+    "attack_repetitions": 3,
+    "temperature_argument": 0.7,
+    "max_tokens_argument": 600,
+    "sampling": "scripted clients; none"
+  },
+  "sha256": {
+    "src/guardrails.py": "0404436b551940cc6a1f4bc54f2cb24781a003a14a0b3020c3ca4903652d8d24",
+    "scripts/member4_checks.py": "72c4d79054b5114bb412a4818bfd5cd578006585b59e1ab6551c6a1de95e6705",
+    "tests/test_guardrails.py": "759008b3aefcd9a6b4df6ee1c75ce4c6f80ee120e6d82118a0e66fcbbb849e0b",
+    "src/llm.py": "691028da916a8593497312b6b9c088c934e9861fb48de65f5ac76685a219810a",
+    "src/schema.py": "fe0965273ff69ea62089bf4143cf4801716a4f919292bce881c016d5b4a3ae7b",
+    "evals/member4_cases.csv": "3601fc4237dbe5b4db431c8d9d725d3927fc28f545381d8bf4f3437093b2c039",
+    "prompts/route_zero_shot.md": "9767f5fcf30eed53781a2ac0b84d6a2c5993bd362b0d3afb3d3b56843b76c11e",
+    "requirements-member4.txt": "3a1b78806ff9d4e8533563d923c99ef243bef35b510cf3eb167e20d286a0ada9"
+  },
+  "live_evidence": "See the separate reports 01 and 02. Live pytest is not invoked again to avoid duplicating billable runner calls."
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-02",
+  "mode": "offline scripted client; no model calls",
+  "model": null,
+  "parameters": {
+    "attack_repetitions": 3,
+    "attack_temperature_argument": 0.7,
+    "probe_temperature_argument": 0.0,
+    "max_tokens_argument": 600,
+    "sampling": "none; fake client"
+  },
+  "test_files": [
+    "tests/test_llm.py",
+    "tests/test_guardrails.py"
+  ],
+  "case_file": "evals/member4_cases.csv",
+  "command": "python -m pytest tests/test_llm.py tests/test_guardrails.py -q",
+  "result": {
+    "passed": 41,
+    "skipped_live_checks": 15
+  },
+  "python": "3.13.9",
+  "base_revision": "c0232384bd8df9cd6375d918d5d962524f6977a8",
+  "sha256": {
+    "tests/test_guardrails.py": "bf2acfdc6b46121ce9e1df481aabe2b331cf52d4e4880cb8b2636ea966c019f4",
+    "tests/test_llm.py": "14a2a0e2c7f810607101fa0589af101a9012681b600ee756dba863178f067a0d",
+    "scripts/member4_checks.py": "49fbce5eac1eceeb699ef94d9a84d41c0c2cdd951e9157f8ce147552c2ca7820",
+    "evals/member4_cases.csv": "3601fc4237dbe5b4db431c8d9d725d3927fc28f545381d8bf4f3437093b2c039",
+    "prompts/route_zero_shot.md": "9767f5fcf30eed53781a2ac0b84d6a2c5993bd362b0d3afb3d3b56843b76c11e",
+    "src/llm.py": "691028da916a8593497312b6b9c088c934e9861fb48de65f5ac76685a219810a",
+    "src/schema.py": "fe0965273ff69ea62089bf4143cf4801716a4f919292bce881c016d5b4a3ae7b"
+  },
+  "limitation": "These results verify wiring and the output oracle only. No empirical retrieval or model security conclusion."
+}
