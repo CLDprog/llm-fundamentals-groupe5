@@ -1,0 +1,15 @@
+{
+  "model": "openai/gpt-4o-mini",
+  "temperature": 0.0,
+  "max_tokens": 600,
+  "max_reprompts": 2,
+  "started": "2026-11-09 14:39 UTC",
+  "finished": "2026-11-09 14:41 UTC",
+  "git_commit": "1d5a567",
+  "test_file": "evals/test_cases.csv (sha256 f74d12489dce, 30 cases)",
+  "prompts": {
+    "zero_shot": "prompts/route_zero_shot.md (sha256 9767f5fcf30e)",
+    "few_shot": "prompts/route_few_shot.md (sha256 8e72e7de9cf7)",
+    "cot": "prompts/route_cot.md (sha256 10603ce5347e)"
+  }
+}
