@@ -46,4 +46,4 @@ All 90 answers were valid on the first try: no re-prompt, no give-up. Costs are 
 
 ## Deployment recommendation
 
-Pending evaluation: identify the recommended variant, measured cost and failures, and what evidence would change the recommendation.
+The evaluation recommends the few-shot prompt as a suggestion to support staff, with human confirmation rather than automatic routing. In the 2026-11-09 run, it made 7 errors on 30 cases when the second label was accepted, with a median latency of 0.88 s and a reported cost of $0.179 per 1,000 calls. All seven errors had confidence of at least 0.7. The small sample and unreviewed reference labels limit the conclusion; a second member should check the labels before deployment. Rechecking labels, testing a revised prompt, or evaluating more tickets could change the recommendation. See [the evaluation report](evaluation.md) for the full results and conditions.
