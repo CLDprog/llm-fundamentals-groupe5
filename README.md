@@ -19,7 +19,7 @@ The course instructions specify groups of three or four. Our group has five; an 
 
 ## Installation and use
 
-The implementation and evaluation scripts are available in `src/`. A complete dependency list and installation, single-input, evaluation and test commands still need to be verified in a fresh environment. See [the evaluation report](docs/evaluation.md) for the recorded evaluation procedure.
+The implementation and evaluation scripts are available in `src/`. A complete dependency list and installation, single-input, evaluation and test commands still need to be verified in a fresh environment. The member 4 environment and offline test command are documented in [the security report](docs/member4-security.md#reproduce): from the repository root, create a virtual environment with `python -m venv .venv`, install `requirements-member4.txt` with the environment’s Python, then run `python -m pytest tests/test_llm.py tests/test_guardrails.py -q`. This is a partial environment, not a verified installation for the whole project. The evaluation report uses `python -m src.evaluate`; running evaluation makes model calls and may incur charges. See [the evaluation report](docs/evaluation.md) for the recorded evaluation procedure.
 
 
 
