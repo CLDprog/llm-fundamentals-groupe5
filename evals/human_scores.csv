@@ -1,0 +1,141 @@
+strategy,case_id,expected,second_acceptable,model_label,model_confidence,model_second_label,model_reasoning,label_fits,second_label_ok,reasoning_ok,scored_by,notes,ticket
+few_shot,C04,billing,information,billing,0.9,,,1,,,member 5 & member 4,billing fits because the question is about payment,"Subject: Any option to pay in instalments? (order 42249)
+
+Hello,
+
+I placed order 42249 on 29 November for a pack of the Gortin Boho Headbands (4 pcs), €14.45 in total. There's no problem with the order itself. It's due to arrive today with Albatros Parcels and I'm looking forward to it.
+
+I'm writing about payment. At checkout I looked for a way to split the cost into several instalments and couldn't find one, so I paid the full amount in one go. For this order that was fine. But I often put a few beauty items in the basket together, and then the total adds up quickly.
+
+A lot of the other shops I buy from now offer pay-in-three. You pay a third at checkout and the rest over the next two months, with no extra fees. It's become something I look for, and when a shop has it, I usually end up ordering from there rather than somewhere else. It would be a shame to go elsewhere just for that, because I like the choice of products here.
+
+So my questions are:
+- Is there an instalment option that I simply missed at checkout?
+- If not, are you planning to offer one, and if so, would it be available to customers in France?
+
+Thanks in advance for letting me know.
+
+Best regards,
+Asher"
+zero_shot,C06,delivery,seller,delivery,0.8,returns_refunds,,1,0,,member 5 & member 4,The model second label doesn't correspond to the expected/second acceptable,"Subject: Order 12269 - box arrived with only some of my items
+
+Hello,
+
+My order 12269 (placed on 1 March) was delivered on 9 March by Albatros Parcels, a day later than the estimated 8 March, which was fine. But when I opened the box, only part of what I ordered was inside.
+
+I ordered six products:
+- 2 PACK Reusable Makeup Remover Pads (Pink)
+- 4-Tip Beard Pencil Filler for Men - Striking Viking (Black)
+- Avon Care Set of 2 Rich Moisture Comforting Nourishing Cream 5.0 fl. oz
+- Lume Soap for Face and Body, Single Bar (Warm Vanilla)
+- MISKOS 35 Colors All Glitter Glow Eyeshadow Palette
+- wet n wild Megalast Lip Color, 24 Carrot Gold
+
+The tracking shows the order as delivered, as if everything had arrived, but it clearly didn't. The box wasn't damaged or opened as far as I can tell, so I don't think anything fell out on the way. It just seems not everything was put in.
+
+I paid 446.83 EUR for the whole order, so I'd like to know what happened to the rest of my items and when I can expect them. If they can't be sent, I'd like my money back for whatever is missing.
+
+I can send photos of the box and what was inside if that helps.
+
+Thanks,
+Adam"
+few_shot,C09,returns_refunds,delivery,returns_refunds,0.9,,,1,,,member 5 & member 4,returns refunds fits as expected,"Subject: Palette arrived broken, again
+
+Hi,
+
+I received my order 78799 today, the Jeffree Star Blue Blood Palette. It arrived damaged and the shadow was broken. This is the second time this has happened to me. The first one I got was also broken, so I ordered again, and this one came the same way.
+
+Not good packing either. There was barely anything protecting it, so I'm not surprised it cracked on the way with Blue Heron Logistics.
+
+I haven't even had the chance to try the product. I paid 30.00 EUR for something I can't use. Can you tell me what you can do about this? I'd rather have my money back than risk a third broken one.
+
+Kayson"
+cot,C11,returns_refunds,seller,product,0.9,seller,"The customer is expressing disappointment with the product received, specifically regarding the color not matching the listing. This falls under the 'product' label as it pertains to the quality and expectations of the item. The mention of the seller's response is secondary to the main issue of the product itself.",0,1,1,member 5 & memebr 4,customer wants a return after seller refused so returns or seller team,"Subject: Nail polish color is way off - order 11588
+
+Hello,
+
+I'm writing about order 11588, specifically the China Glaze Nail Polish in Mustard The Courage 1632. I'm very disappointed in this product and in the response I got from the seller.
+
+The color shown in the listing is not the color I received. I do understand the name could have hinted that the color might be different, but this is way off. I was expecting a warm fall yellow and got a brown mustard.
+
+I contacted the seller as their packing slip asked, and they told me that China Glaze says there may be variations in color. That is just not a good response. They offered to let me spend my own time and effort sending it back to them. I'm not going to bother, because I have an amazing nail tech who can make any color work down the road for some future idea.
+
+Still, I wanted you to know, since the listing clearly doesn't match what arrives and the seller's answer was pretty dismissive. I'd appreciate it if someone looked into it.
+
+Nathaniel"
+few_shot,C12,account,billing,billing,0.9,,,1,,,member 5 & member 4,the model label aligns with the second acceptable,"Subject: Order 35393 charged to my old card
+
+Hello,
+
+I placed order 35393 on 15 October (the Concord stainless steel cleaver) and it arrived today, so no complaints there. The problem is the payment. I updated my card details on my account a while back and removed the old card, but when I checked my statement I saw the 55.92 EUR went onto the old card, not the new one.
+
+That old card is one I'm trying to close, so I really didn't expect anything to be charged to it anymore. Can you tell me why it was used instead of the card I have saved now? And can the charge be moved to the right card?
+
+I'd also like to make sure this doesn't happen again on my next order.
+
+Thanks,
+Malcolm"
+few_shot,C15,account,billing,returns_refunds,0.9,,,0,,,member 5 & member 4,the model label doesn't align with the expected or acceptable,"Subject: pleese cancle my order 91753 its urgent!!!
+
+hi
+
+i need to cancle a order its number 91753 i did it on saturday on my dads acount (Isaac) and he dosent know i did it. it was 181.83 euros i didnt think it wood be that much i only wanted the flower tape thing for making paper flowers and the buterfly clips for my hair and the foot spray was for my mum as a suprise but now i dont want any of it
+
+please please can you stop it before it comes on the 14th. my mum looks at the bank statment every month and if she sees 181.83 i will be in SO much trubble and she will take my tablet away for ever
+
+can the money go back to the card realy fast so it dosent show up?? or can it just not show up at all
+
+if the box already left can the delivery man (swift otter) just take it back i wont open it i promise
+
+please dont email my dad about this or phone the house just do it quietly
+
+thank you sooo much you are the best
+
+ps i am sorry"
+cot,C18,seller,delivery,product,0.9,returns_refunds,"The customer is expressing disappointment about receiving a damaged product (melted brushes) and the wrong color brushes, which indicates issues with the product itself. The primary concern is about the quality and condition of the received items, making 'product' the most fitting label. Although there is a mention of payment, the main issue revolves around the product's quality, not the billing.",0,1,0,member 5 & member 4,wrong items sent & melted on arrival so should be delivery or seller team,"Subject: Order 98168 came melted and wrong color brushes
+
+Hi,
+
+Very disappointed. My order 98168 (Susenstone 20 pcs/set Makeup Brush Set with the 15 color concealer) came melted. The concealers are ruined. On top of that I also got the wrong color brushes..!
+
+I paid 1.66 EUR for this and got nothing I can use. Please tell me what you can do about it.
+
+Ivan"
+zero_shot,C22,product,returns_refunds,product,0.8,returns_refunds,,1,1,,member 5 & member 4,both model labels fit the expected answers,"Subject: Toxic feel!!! What are the ingredients in this lipstick set?
+
+Hi,
+
+Yesterday (2025-02-17) I ordered the Chialstar Lip Gloss Stick Makeup Waterproof Velvet Matte 24 Full Color Lipstick set with the Chialstar Storage Bag (24pcs), order 95453, EUR 219.10. It hasn't arrived yet.
+
+My friend bought the same set and gave me a couple of hers to try, and honestly I'm now really worried about what I ordered. I personally think they are cheap quality, and the toxic feeling paint felt horrible on my lips. The smell of toxic paint and the taste on my lips just didn't feel right.
+
+What are the ingredients in this stuff??? I'm not putting anything like that on my face again until I know what's in it. If you can't tell me, I don't want this order anymore and I want my money back.
+
+Jameson"
+cot,C25,information,account,account,0.9,information,The customer is looking for assistance in locating their order history within the app and is unsure where to find it. This relates to their account and how to access their past orders. The 'account' label fits best as it pertains to the customer's ability to navigate their account details.,1,1,1,member 5 & member 4,account and information both fit as it's about account history,"Subject: Can't find my past orders anywhere in the app
+
+Hello,
+
+I'm trying to find my order history and I honestly can't figure out where it lives. I've been through the app several times now: the menu, my profile, the settings, even the little icons at the bottom I never normally touch. Nothing that looks like a list of past purchases. At this point I've given up on the app and I'm hoping you can just tell me where to look, or whether it's only on the website.
+
+The order I was looking for is 19963, placed on 9 August 2025. It was the one with the purple and pink cosplay wig, the lavender cedarwood body scrub, the Gillette deodorant 3-pack, the Shea Moisture coconut and hibiscus combo and the black nail clip caps. It arrived on 16 August, so there's no problem with the delivery itself. I'd just like to be able to pull up the details and the €417.99 charge myself instead of digging through my emails every time.
+
+If there's a specific page on the website for past orders, could you tell me exactly how to get there? And if it's supposed to be in the app too, a hint about where it's hiding would be appreciated.
+
+Thanks,
+Dante"
+zero_shot,C30,other,,seller,0.9,,,0,,member 5 & member 4,after further review there's no customer request so other,"Subject: „Ich habe gewechselt und nie zurückgeblickt“: warum Profis jetzt auf Stichfein-Kartuschen setzen
+
+Hallo zusammen,
+
+ich schreibe Ihnen über Ihr Kontaktformular, weil ich eine Geschichte teilen möchte, die vielleicht auch für Ihre Kundschaft interessant ist.
+
+„Jahrelang habe ich mit den JOSI Disposable Needle Cartridges gearbeitet, 50 Stück, Standard Round Liner in 1203RL bis 1211RL. Ich dachte, das wäre eben so: mal eine Kartusche, die leicht wackelt, mal eine Spitze, die nicht so sauber zieht, wie sie sollte. Dann hat mir eine Kollegin Stichfein empfohlen. Ich habe gewechselt und nie zurückgeblickt. Die Linien sind klarer, die Kartuschen sitzen fest, und ich brauche pro Sitzung spürbar weniger davon.“
+
+So oder so ähnlich hören wir das inzwischen jede Woche. Stichfein ist eine kleine, unabhängige Marke. Unsere Rotary-Kartuschen gibt es in allen gängigen Liner-Größen, und jede einzelne wird bei uns vor dem Versand geprüft.
+
+Wir würden uns sehr freuen, wenn Sie unsere Kartuschen auf Ihrem Marktplatz aufnehmen oder Ihre Kundinnen und Kunden auf uns hinweisen. Alle Infos und ein kostenloses Probeset gibt es unter stichfein.example.
+
+Probieren Sie es aus. Wer einmal gewechselt hat, will nicht mehr zurück.
+
+Viele Grüße aus der Stichfein-Werkstatt"
